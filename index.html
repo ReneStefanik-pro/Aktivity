@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aktivity – párty hra</title>
+<style>
+:root{color-scheme:dark;--bg:#101522;--panel:#1b2435;--panel2:#26334a;--ink:#f4f6fb;--muted:#aab6ca;--accent:#8bdbb2;--gold:#ffd479;--red:#ff8f91}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#25334b,#101522 60%);color:var(--ink);font:16px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+main{width:min(920px,100%);margin:auto;padding:22px 16px 48px}h1{font-size:clamp(2rem,6vw,3.2rem);line-height:1.05;margin:6px 0}h2{margin:0 0 12px;font-size:1.2rem}.sub{color:var(--muted);margin:8px 0 22px}
+.panel{background:rgba(27,36,53,.94);border:1px solid #35445c;border-radius:20px;padding:18px;margin:14px 0;box-shadow:0 12px 32px #0003}
+label{display:block;color:var(--muted);font-size:.9rem;margin:10px 0 5px}input,select{width:100%;padding:12px;border-radius:12px;border:1px solid #52627b;background:#111a29;color:var(--ink);font:inherit}
+button{border:0;border-radius:13px;padding:12px 16px;font:inherit;font-weight:750;font-size:1rem;background:var(--accent);color:#10251c;cursor:pointer;min-height:46px}
+button:disabled{opacity:.4;cursor:not-allowed}.secondary{background:#34445d;color:var(--ink)}.gold{background:var(--gold);color:#33230a}.danger{background:#713c49;color:white}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>*{flex:1}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 12px}
+.teams{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.team{background:#121c2c;border:1px solid #3c4b63;border-radius:14px;padding:12px}.team strong{display:block;font-size:1.1rem;overflow-wrap:anywhere}.team small{color:var(--muted)}.team.active{border:2px solid var(--accent)}
+.adj{display:flex;gap:6px;margin-top:8px}.mini{min-height:34px;padding:2px 14px;border-radius:9px;font-size:1.1rem;flex:0 0 auto}
+.hidden{display:none!important}
+.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.level{background:#303e56;color:white;padding:18px 8px;font-size:1.5rem}.level span{display:block;font-size:.75rem;font-weight:500;color:#c5d0e0}.level.selected{outline:3px solid var(--gold);background:#43536e}
+.card{background:linear-gradient(145deg,#fff8e9,#f2d9a8);color:#241b12;border-radius:22px;padding:28px 18px;text-align:center;min-height:210px;display:flex;flex-direction:column;justify-content:center;gap:12px}
+.card .word{font-size:clamp(1.8rem,7vw,3rem);font-weight:850;line-height:1.1;overflow-wrap:anywhere}.card .meta{font-weight:700;color:#70552f;text-transform:uppercase;letter-spacing:.08em;font-size:.8rem}.card .hint{color:#70552f}
+.timer{font-size:clamp(3rem,12vw,5.5rem);font-weight:900;text-align:center;font-variant-numeric:tabular-nums;letter-spacing:-.05em}.timer.urgent{color:var(--red)}
+.notice{color:var(--gold);font-size:.93rem}.muted{color:var(--muted)}.score{font-size:1.25rem;font-weight:800}.pill{display:inline-block;background:#34445d;border-radius:99px;padding:4px 10px;font-size:.8rem;color:#dce5f2}
+.result-word{font-size:1.4rem;font-weight:800;color:var(--gold);margin:6px 0 14px;overflow-wrap:anywhere}
+.rank{display:flex;justify-content:space-between;gap:10px;align-items:center}.rank .pos{color:var(--gold);font-weight:800;margin-right:8px}
+footer{text-align:center;color:#8391a8;font-size:.8rem;margin-top:24px}
+@media(max-width:520px){main{padding:18px 12px 32px}.panel{padding:15px}.row button{min-width:100%}.levels button{padding:14px 4px}.row>.mini{min-width:0}}
+</style>
+</head>
+<body><main>
+<header><div class="pill">PÁRTY HRA</div><h1>Aktivity</h1><p class="sub">Opisuj alebo predvádzaj pantomímou. Jedno zariadenie, dvaja a viac hráčov alebo tímov.</p></header>
+
+<section class="panel hidden" id="resumeBox">
+<h2>Našla sa rozohraná hra</h2>
+<p class="muted" id="resumeInfo"></p>
+<div class="row"><button id="resume">Pokračovať v hre</button><button id="discard" class="secondary">Zahodiť a začať novú</button></div>
+</section>
+
+<section class="panel" id="setup">
+<h2>1. Nastavte hru</h2>
+<div class="grid2">
+<div><label for="mode">Režim</label><select id="mode"><option value="teams">Tímy – body získa celý tím</option><option value="players">Jednotlivci – body dostane aj hádač</option></select></div>
+<div><label for="teamCount">Počet tímov / hráčov</label><select id="teamCount"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></div>
+<div><label for="timeLimit">Čas na kartičku</label><select id="timeLimit"><option value="30">30 sekúnd</option><option value="60" selected>60 sekúnd</option><option value="90">90 sekúnd</option><option value="120">120 sekúnd</option></select></div>
+<div><label for="rounds">Dĺžka hry</label><select id="rounds"><option value="1">1 kolo</option><option value="3" selected>3 kolá</option><option value="5">5 kôl</option><option value="10">10 kôl</option><option value="0">Bez limitu (kolá koncí hráči)</option></select></div>
+<div><label for="sound">Zvuk na konci času</label><select id="sound"><option value="1">Zapnutý</option><option value="0">Vypnutý</option></select></div>
+</div>
+<div id="teamNames" class="teams" style="margin-top:10px"></div>
+<div class="row" style="margin-top:14px"><button id="startGame">Začať hru</button></div>
+</section>
+
+<section id="game" class="hidden">
+<div class="panel" id="topPanel">
+<div class="row" style="align-items:flex-start"><div><div class="muted">PRÁVE JE NA ŤAHU</div><div id="currentTeam" class="score">Tím 1</div></div><div style="text-align:right"><div class="muted">KOLO</div><div class="score" id="round">1</div></div></div>
+<div id="scoreboard" class="teams" style="margin-top:14px"></div>
+<div class="row" style="margin-top:12px"><button id="quit" class="secondary">Ukončiť hru a zobraziť výsledky</button></div>
+</div>
+
+<section class="panel" id="choosePanel">
+<h2>2. Vyberte úroveň kartičky</h2>
+<p class="muted">Ťažšia úroveň prináša viac bodov.</p>
+<div class="levels">
+<button class="level" data-level="3">3<span>ľahká</span></button>
+<button class="level" data-level="4">4<span>stredná</span></button>
+<button class="level" data-level="5">5<span>ťažká</span></button>
+</div>
+<label for="category">Spôsob predvádzania</label>
+<select id="category"><option value="Opis">Opis</option><option value="Pantomíma">Pantomíma</option><option value="Náhodne">Náhodne (opis alebo pantomíma)</option></select>
+<p class="notice">Kartičku zatiaľ nikomu neukazujte. Keď má zariadenie v ruke hráč, ktorý ju ide predvádzať, stlačte tlačidlo nižšie.</p>
+<button id="prepare" class="gold" disabled>Hráč má zariadenie – pripraviť kartičku</button>
+</section>
+
+<section class="panel hidden" id="playPanel">
+<h2>3. Súkromná kartička</h2>
+<p class="notice">Podržte zariadenie tak, aby displej videl iba aktívny hráč. Ostatní nech sa nepozerajú.</p>
+<div id="card" class="card hidden"><div class="meta" id="cardMeta"></div><div class="word" id="cardWord"></div><div id="cardHint" class="hint"></div></div>
+<div class="row" style="margin-top:12px">
+<button id="toggleCard" class="gold">Zobraziť kartičku</button>
+</div>
+<div id="timerArea" class="hidden">
+<div class="timer" id="timer">1:00</div>
+<div class="row"><button id="startTimer">Som pripravený – spustiť čas</button><button id="pauseTimer" class="secondary hidden">Pozastaviť</button></div>
+<p class="muted" id="timerStatus">Čas sa spustí až po potvrdení hráča.</p>
+</div>
+<div class="row" style="margin-top:14px"><button id="success" disabled>Uhádnuté – pridať body</button><button id="skip" class="secondary" disabled>Iná kartička (−1 bod)</button></div>
+</section>
+
+<section class="panel hidden" id="guesserPanel">
+<h2>Kto uhádol?</h2>
+<p class="muted">Body dostane predvádzajúci aj hráč, ktorý uhádol.</p>
+<div id="guesserList" class="teams"></div>
+<div class="row" style="margin-top:12px"><button id="cancelGuess" class="secondary">Späť – omylom som stlačil</button></div>
+</section>
+
+<section class="panel hidden" id="resultPanel">
+<h2 id="resultTitle"></h2>
+<p id="resultText"></p>
+<div class="result-word" id="resultWord"></div>
+<button id="nextTurn">Ďalší tím</button>
+</section>
+
+<section class="panel hidden" id="endPanel">
+<h2 id="endTitle"></h2>
+<div id="ranking" class="teams" style="margin-bottom:14px"></div>
+<div class="row"><button id="rematch">Odveta (rovnaké zloženie)</button><button id="newGame" class="secondary">Nová hra</button></div>
+</section>
+</section>
+<footer>Hrajte férovo – kartičku ukazuje iba aktívny hráč.</footer>
+</main>
+<script>
+const decks={
+"Opis":{
+3:["Jablko","Zubná kefka","Dážď","Bicykel","Pizza","Kniha","Mačka","Budík","Slnečné okuliare","Zmrzlina","Vlak","Dáždnik","Vankúš","Kľúč","Banán","Televízor","Pes","Lopta","Hodinky","Ponožka","Chlieb","Mesiac","Auto","Strom","Lyžica","Okno","Čokoláda","Ruksak"],
+4:["Semafor","Horská dráha","Vysávač","Snehuliak","Detektív","Kempovanie","Ponorka","Čarodejník","Mikrofón","Maják","Socha slobody","Knižnica","Tornádo","Robotický vysávač","Hasičské auto","Lekáreň","Vianočný stromček","Cirkus","Pirát","Letisko","Kaderníčka","Dúha","Zrkadlo","Vodopád","Skateboard","Parašutista"],
+5:["Polárna žiara","Časová kapsula","Neviditeľný plášť","Čierna diera","Archeológ","Sklenený strop","Dvojitý agent","Mestská legenda","Ekologická stopa","Gravitačná vlna","Inflácia","Demokracia","Nostalgia","Déjà vu","Kolobeh vody","Sebavedomie","Perpetuum mobile","Sociálna sieť","Klimatická zmena","Umelá inteligencia"]
+},
+"Pantomíma":{
+3:["Umývanie zubov","Hra na gitaru","Plávanie","Kýchanie","Varenie polievky","Venčenie psa","Jazda na koni","Fotografovanie","Spánok","Korčuľovanie","Lietanie","Tlieskanie","Jedenie špagiet","Česanie vlasov","Plač","Smiech","Telefonovanie","Kosenie trávy","Čítanie knihy","Veslovanie"],
+4:["Chytanie motýľa","Stavanie snehuliaka","Rozbitý robot","Dirigovanie orchestra","Zaseknutý výťah","Lov na ryby","Baletka","Zubár","Hasič","Surfovanie","Kúzelnícky trik","Preteky v behu","Žonglovanie","Parkovanie auta","Lezenie na skalu","Pečenie koláča","Strihanie vlasov","Fúkanie bubliny zo žuvačky","Ospalý študent v škole","Vyťahovanie auta z blata"],
+5:["Chôdza po mesiaci","Útek pred dinosaurom","Socha, ktorá ožila","Neviditeľný bubeník","Tajný špión na misii","Človek uväznený v časovej slučke","Lietadlo v turbulencii","Operácia na diaľku","Premena na vlkolaka","Víťazný športový komentátor","Nenápadný zlodej v múzeu","Obrovský pavúk na ramene","Kapitán tonúcej lode","Astronaut v beztiažnom stave","Zápas sumo"]
+}};
+
+const KEY="aktivity_hra_v2";
+const $=id=>document.getElementById(id);
+const bodyWord=n=>n===1?"bod":(n>=2&&n<=4)?"body":"bodov";
+let S=null;                     // stav hry (ukladá sa)
+let level=0,card=null,remaining=0,endAt=0,tick=null,running=false,everRevealed=false,cardVisible=false,started=false;
+let wakeLock=null,audioCtx=null;
+
+/* ---------- ukladanie ---------- */
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function loadSave(){try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}}
+function clearSave(){try{localStorage.removeItem(KEY)}catch(e){}}
+function validSave(s){return !!s&&Array.isArray(s.teams)&&s.teams.length>=2&&s.teams.every(t=>t&&typeof t.name==="string"&&Number.isFinite(t.score))&&Number.isInteger(s.turn)&&s.turn>=0&&s.turn<s.teams.length&&Number.isInteger(s.round)&&s.round>=1&&Number.isFinite(s.time)&&s.time>0&&Number.isFinite(s.maxRounds)&&(s.mode==="teams"||s.mode==="players")&&!!s.seen&&typeof s.seen==="object"}
+
+/* ---------- panely ---------- */
+const PANELS=["choosePanel","playPanel","guesserPanel","resultPanel","endPanel"];
+function showPanel(n){PANELS.forEach(p=>$(p).classList.toggle("hidden",p!==n))}
+
+/* ---------- nastavenie ---------- */
+const modeLabel=()=>$("mode").value==="players"?"Hráč":"Tím";
+function renderNames(){
+  const n=+$("teamCount").value,old=[...$("teamNames").querySelectorAll("input")].map(x=>x.value),lab=modeLabel();
+  $("teamNames").innerHTML="";
+  for(let i=0;i<n;i++){
+    const wrap=document.createElement("div");wrap.className="team";
+    const l=document.createElement("label");l.textContent=lab+" "+(i+1);
+    const inp=document.createElement("input");inp.maxLength=20;inp.setAttribute("aria-label","Názov "+(i+1));
+    const prev=old[i];
+    inp.value=(prev!==undefined&&!/^(Tím|Hráč) \d+$/.test(prev.trim()))?prev:lab+" "+(i+1);
+    wrap.append(l,inp);$("teamNames").append(wrap);
+  }
+}
+$("teamCount").addEventListener("change",renderNames);
+$("mode").addEventListener("change",renderNames);
+renderNames();
+
+function newState(teams,cfg){
+  return {teams,turn:0,round:1,mode:cfg.mode,time:cfg.time,maxRounds:cfg.maxRounds,sound:cfg.sound,seen:{}};
+}
+$("startGame").onclick=()=>{
+  const lab=modeLabel();
+  const teams=[...$("teamNames").querySelectorAll("input")].map((x,i)=>({name:x.value.trim()||lab+" "+(i+1),score:0}));
+  S=newState(teams,{mode:$("mode").value,time:+$("timeLimit").value,maxRounds:+$("rounds").value,sound:$("sound").value==="1"});
+  begin();
+};
+function begin(){
+  $("resumeBox").classList.add("hidden");
+  $("setup").classList.add("hidden");
+  $("game").classList.remove("hidden");
+  $("topPanel").classList.remove("hidden");
+  startTurn();
+}
+function startTurn(){
+  stopTimer();level=0;card=null;
+  document.querySelectorAll(".level").forEach(x=>x.classList.remove("selected"));
+  $("prepare").disabled=true;
+  showPanel("choosePanel");updateBoard();save();
+}
+
+/* ---------- pokračovanie rozohranej hry ---------- */
+(function(){
+  const s=loadSave();
+  if(validSave(s)){
+    $("resumeBox").classList.remove("hidden");
+    const lead=[...s.teams].sort((a,b)=>b.score-a.score)[0];
+    $("resumeInfo").textContent=`${s.teams.length} ${s.mode==="players"?"hráčov":"tímov"}, kolo ${s.round}`+(s.maxRounds?` z ${s.maxRounds}`:"")+`. Vedie: ${lead.name} (${lead.score} ${bodyWord(lead.score)}).`;
+    $("resume").onclick=()=>{S=s;begin()};
+    $("discard").onclick=()=>{clearSave();$("resumeBox").classList.add("hidden")};
+  }
+})();
+
+/* ---------- tabuľa skóre ---------- */
+function updateBoard(){
+  $("currentTeam").textContent=S.teams[S.turn].name;
+  $("round").textContent=S.round+(S.maxRounds?" / "+S.maxRounds:"");
+  $("scoreboard").innerHTML="";
+  S.teams.forEach((t,i)=>{
+    const d=document.createElement("div");d.className="team"+(i===S.turn?" active":"");
+    const st=document.createElement("strong");st.textContent=t.name;
+    const sm=document.createElement("small");sm.textContent=t.score+" "+bodyWord(t.score);
+    const adj=document.createElement("div");adj.className="adj";
+    [["-1","−","Odpočítať bod"],["1","+","Pridať bod"]].forEach(([dv,txt,al])=>{
+      const b=document.createElement("button");b.className="secondary mini";b.textContent=txt;b.dataset.i=i;b.dataset.d=dv;b.setAttribute("aria-label",al+" – "+t.name);adj.append(b);
+    });
+    d.append(st,sm,adj);$("scoreboard").append(d);
+  });
+}
+$("scoreboard").onclick=e=>{
+  const b=e.target.closest("button[data-i]");if(!b)return;
+  const t=S.teams[+b.dataset.i];t.score=Math.max(0,t.score+(+b.dataset.d));
+  updateBoard();save();
+};
+
+/* ---------- výber kartičky ---------- */
+document.querySelectorAll(".level").forEach(b=>b.onclick=()=>{
+  level=+b.dataset.level;
+  document.querySelectorAll(".level").forEach(x=>x.classList.toggle("selected",x===b));
+  $("prepare").disabled=false;
+});
+function drawCard(cat,lvl){
+  const deck=decks[cat][lvl],key=cat+lvl;
+  let used=S.seen[key]||[];
+  let pool=deck.filter(w=>!used.includes(w));
+  if(!pool.length){used=[];pool=deck.slice()}
+  const word=pool[Math.floor(Math.random()*pool.length)];
+  S.seen[key]=[...used,word];save();
+  return {cat,level:lvl,word};
+}
+$("prepare").onclick=()=>{
+  if(!level)return;
+  let cat=$("category").value;
+  if(cat==="Náhodne")cat=Math.random()<.5?"Opis":"Pantomíma";
+  card=drawCard(cat,level);
+  stopTimer();remaining=S.time;started=false;everRevealed=false;cardVisible=false;
+  showPanel("playPanel");renderPlay();
+};
+
+/* ---------- hracia plocha ---------- */
+function renderTimer(){
+  $("timer").textContent=Math.floor(remaining/60)+":"+String(remaining%60).padStart(2,"0");
+  $("timer").classList.toggle("urgent",remaining<=10&&remaining>0);
+}
+function renderCard(){
+  if(!card)return;
+  $("cardMeta").textContent=`${card.cat} • úroveň ${card.level} • ${card.level} ${bodyWord(card.level)}`;
+  $("cardWord").textContent=card.word;
+  $("cardHint").textContent=card.cat==="Opis"?"Vysvetli pojem bez použitia samotného slova.":"Predveď pojem bez rozprávania a zvukov.";
+}
+function renderPlay(){
+  renderCard();renderTimer();
+  $("card").classList.toggle("hidden",!cardVisible);
+  $("toggleCard").textContent=cardVisible?"Schovať kartičku":"Zobraziť kartičku";
+  $("timerArea").classList.toggle("hidden",!everRevealed);
+  $("startTimer").classList.toggle("hidden",running);
+  $("pauseTimer").classList.toggle("hidden",!running);
+  $("startTimer").textContent=started?"Pokračovať":`Som pripravený – spustiť ${S.time} s`;
+  $("timerStatus").textContent=running?"Čas beží!":(started?"Čas je pozastavený.":"Čas sa spustí až po potvrdení hráča.");
+  $("success").disabled=!running;
+  $("skip").disabled=!everRevealed;
+}
+$("toggleCard").onclick=()=>{
+  cardVisible=!cardVisible;
+  if(cardVisible)everRevealed=true;
+  renderPlay();
+};
+
+/* ---------- časovač (podľa skutočného času, nie podľa počtu tikov) ---------- */
+function onTick(){
+  remaining=Math.max(0,Math.ceil((endAt-Date.now())/1000));
+  renderTimer();
+  if(remaining<=0){stopTimer();timeUp()}
+}
+function startTimer(){
+  if(running||remaining<=0||!card)return;
+  running=true;started=true;endAt=Date.now()+remaining*1000;
+  tick=setInterval(onTick,200);ensureAudio();lockScreen();renderPlay();
+}
+function stopTimer(){
+  if(tick)clearInterval(tick);tick=null;running=false;releaseLock();
+}
+$("startTimer").onclick=startTimer;
+$("pauseTimer").onclick=()=>{
+  if(!running)return;
+  remaining=Math.max(0,Math.ceil((endAt-Date.now())/1000));
+  stopTimer();renderPlay();
+};
+document.addEventListener("visibilitychange",()=>{if(running&&!document.hidden)onTick()});
+
+/* ---------- zvuk a zámok obrazovky ---------- */
+async function lockScreen(){
+  try{if(navigator.wakeLock&&!wakeLock){wakeLock=await navigator.wakeLock.request("screen");wakeLock.addEventListener("release",()=>{wakeLock=null})}}catch(e){}
+}
+function releaseLock(){try{if(wakeLock)wakeLock.release()}catch(e){}wakeLock=null}
+function ensureAudio(){
+  try{if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==="suspended")audioCtx.resume()}catch(e){}
+}
+function beep(){
+  try{if(navigator.vibrate)navigator.vibrate([200,100,200])}catch(e){}
+  if(!S.sound||!audioCtx)return;
+  try{
+    for(let i=0;i<3;i++){
+      const o=audioCtx.createOscillator(),g=audioCtx.createGain(),t=audioCtx.currentTime+i*.3;
+      o.frequency.value=880;o.connect(g);g.connect(audioCtx.destination);
+      g.gain.setValueAtTime(.2,t);g.gain.exponentialRampToValueAtTime(.001,t+.2);
+      o.start(t);o.stop(t+.22);
+    }
+  }catch(e){}
+}
+
+/* ---------- výsledok ťahu ---------- */
+const isLastTurn=()=>S.maxRounds>0&&S.turn===S.teams.length-1&&S.round===S.maxRounds;
+function showResult(title,text){
+  stopTimer();
+  $("resultTitle").textContent=title;
+  $("resultText").textContent=text;
+  $("resultWord").textContent=card?`Slovo: ${card.word}`:"";
+  $("nextTurn").textContent=isLastTurn()?"Zobraziť výsledky hry":(S.mode==="players"?"Ďalší hráč":"Ďalší tím");
+  showPanel("resultPanel");
+}
+function timeUp(){
+  beep();
+  showResult("Čas vypršal!","Body sa nepripisujú. Odovzdajte zariadenie ďalšiemu.");
+}
+$("success").onclick=()=>{
+  if(!running||!card)return;
+  stopTimer();
+  if(S.mode==="players"){
+    $("guesserList").innerHTML="";
+    S.teams.forEach((t,i)=>{
+      if(i===S.turn)return;
+      const b=document.createElement("button");b.textContent=t.name;b.onclick=()=>award(i);
+      $("guesserList").append(b);
+    });
+    showPanel("guesserPanel");
+  }else award(null);
+};
+$("cancelGuess").onclick=()=>{renderPlay();showPanel("playPanel")}; // čas zostáva pozastavený
+function award(guesserIdx){
+  const pts=card.level,performer=S.teams[S.turn];
+  performer.score+=pts;
+  let text;
+  if(guesserIdx===null){
+    text=`${performer.name} získava ${pts} ${bodyWord(pts)}.`;
+  }else{
+    const g=S.teams[guesserIdx];g.score+=pts;
+    text=`${performer.name} aj ${g.name} získavajú po ${pts} ${bodyWord(pts)}.`;
+  }
+  updateBoard();save();
+  showResult("Uhádnuté!",text);
+}
+$("skip").onclick=()=>{
+  if(!card)return;
+  const t=S.teams[S.turn];t.score=Math.max(0,t.score-1);
+  card=drawCard(card.cat,card.level);     // čas sa nemení, beží ďalej
+  updateBoard();save();renderPlay();
+};
+$("nextTurn").onclick=()=>{
+  if(isLastTurn()){endGame();return}
+  S.turn=(S.turn+1)%S.teams.length;
+  if(S.turn===0)S.round++;
+  startTurn();
+};
+
+/* ---------- koniec hry ---------- */
+function endGame(){
+  stopTimer();clearSave();card=null;
+  $("topPanel").classList.add("hidden");
+  const sorted=[...S.teams].sort((a,b)=>b.score-a.score),top=sorted[0].score;
+  const winners=sorted.filter(t=>t.score===top);
+  $("endTitle").textContent=winners.length>1?"Remíza – "+winners.map(w=>w.name).join(", "):"Víťaz: "+winners[0].name;
+  $("ranking").innerHTML="";
+  let pos=0,prev=null;
+  sorted.forEach((t,i)=>{
+    if(t.score!==prev){pos=i+1;prev=t.score}
+    const d=document.createElement("div");d.className="team"+(t.score===top?" active":"");
+    const r=document.createElement("div");r.className="rank";
+    const n=document.createElement("strong");const p=document.createElement("span");p.className="pos";p.textContent=pos+".";n.append(p,document.createTextNode(t.name));
+    const sc=document.createElement("span");sc.className="score";sc.textContent=t.score;
+    r.append(n,sc);d.append(r);$("ranking").append(d);
+  });
+  showPanel("endPanel");
+}
+$("quit").onclick=()=>{if(confirm("Naozaj ukončiť hru a zobraziť výsledky?"))endGame()};
+$("rematch").onclick=()=>{
+  S=newState(S.teams.map(t=>({name:t.name,score:0})),S);
+  begin();
+};
+$("newGame").onclick=()=>{
+  S=null;$("game").classList.add("hidden");$("setup").classList.remove("hidden");
+};
+</script></body></html>
