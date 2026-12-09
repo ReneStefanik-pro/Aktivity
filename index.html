@@ -2,393 +2,428 @@
 <html lang="sk">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aktivity – párty hra</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<meta name="theme-color" content="#7667e8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Aktivity">
+<title>Aktivity — párty hra</title>
 <style>
-:root{color-scheme:dark;--bg:#101522;--panel:#1b2435;--panel2:#26334a;--ink:#f4f6fb;--muted:#aab6ca;--accent:#8bdbb2;--gold:#ffd479;--red:#ff8f91}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#25334b,#101522 60%);color:var(--ink);font:16px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
-main{width:min(920px,100%);margin:auto;padding:22px 16px 48px}h1{font-size:clamp(2rem,6vw,3.2rem);line-height:1.05;margin:6px 0}h2{margin:0 0 12px;font-size:1.2rem}.sub{color:var(--muted);margin:8px 0 22px}
-.panel{background:rgba(27,36,53,.94);border:1px solid #35445c;border-radius:20px;padding:18px;margin:14px 0;box-shadow:0 12px 32px #0003}
-label{display:block;color:var(--muted);font-size:.9rem;margin:10px 0 5px}input,select{width:100%;padding:12px;border-radius:12px;border:1px solid #52627b;background:#111a29;color:var(--ink);font:inherit}
-button{border:0;border-radius:13px;padding:12px 16px;font:inherit;font-weight:750;font-size:1rem;background:var(--accent);color:#10251c;cursor:pointer;min-height:46px}
-button:disabled{opacity:.4;cursor:not-allowed}.secondary{background:#34445d;color:var(--ink)}.gold{background:var(--gold);color:#33230a}.danger{background:#713c49;color:white}
-.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>*{flex:1}
-.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 12px}
-.teams{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
-.team{background:#121c2c;border:1px solid #3c4b63;border-radius:14px;padding:12px}.team strong{display:block;font-size:1.1rem;overflow-wrap:anywhere}.team small{color:var(--muted)}.team.active{border:2px solid var(--accent)}
-.adj{display:flex;gap:6px;margin-top:8px}.mini{min-height:34px;padding:2px 14px;border-radius:9px;font-size:1.1rem;flex:0 0 auto}
-.hidden{display:none!important}
-.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.level{background:#303e56;color:white;padding:18px 8px;font-size:1.5rem}.level span{display:block;font-size:.75rem;font-weight:500;color:#c5d0e0}.level.selected{outline:3px solid var(--gold);background:#43536e}
-.card{background:linear-gradient(145deg,#fff8e9,#f2d9a8);color:#241b12;border-radius:22px;padding:28px 18px;text-align:center;min-height:210px;display:flex;flex-direction:column;justify-content:center;gap:12px}
-.card .word{font-size:clamp(1.8rem,7vw,3rem);font-weight:850;line-height:1.1;overflow-wrap:anywhere}.card .meta{font-weight:700;color:#70552f;text-transform:uppercase;letter-spacing:.08em;font-size:.8rem}.card .hint{color:#70552f}
-.timer{font-size:clamp(3rem,12vw,5.5rem);font-weight:900;text-align:center;font-variant-numeric:tabular-nums;letter-spacing:-.05em}.timer.urgent{color:var(--red)}
-.notice{color:var(--gold);font-size:.93rem}.muted{color:var(--muted)}.score{font-size:1.25rem;font-weight:800}.pill{display:inline-block;background:#34445d;border-radius:99px;padding:4px 10px;font-size:.8rem;color:#dce5f2}
-.result-word{font-size:1.4rem;font-weight:800;color:var(--gold);margin:6px 0 14px;overflow-wrap:anywhere}
-.rank{display:flex;justify-content:space-between;gap:10px;align-items:center}.rank .pos{color:var(--gold);font-weight:800;margin-right:8px}
-footer{text-align:center;color:#8391a8;font-size:.8rem;margin-top:24px}
-@media(max-width:520px){main{padding:18px 12px 32px}.panel{padding:15px}.row button{min-width:100%}.levels button{padding:14px 4px}.row>.mini{min-width:0}}
+/* =========================================================
+   AKTIVITY — dizajn, témy a bezpečné oblasti displeja
+   ========================================================= */
+:root{color-scheme:light;--bg:#f4f3fb;--surface:rgba(255,255,255,.78);--solid:#fff;--text:#202039;--muted:#77778f;--line:rgba(45,42,85,.12);--shadow:0 16px 45px rgba(48,42,100,.10);--accent:#7667e8;--accent2:#a18af7;--green:#20a77a;--red:#ed6176;--yellow:#f0b84c;--draw:#e7a23b;--describe:#4d9ce6;--mime:#a17ae7;--radius:22px}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#141421;--surface:rgba(35,34,55,.82);--solid:#242338;--text:#f5f3ff;--muted:#aaa8c2;--line:rgba(255,255,255,.10);--shadow:0 18px 50px rgba(0,0,0,.28);--accent:#a397ff;--accent2:#7869dc;--green:#45c99a;--red:#ff7589;--yellow:#f5c66c;--draw:#f2b34e;--describe:#69b5ff;--mime:#b69aff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{min-height:100%;background:var(--bg);touch-action:manipulation}
+body{margin:0;min-height:100dvh;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--text);background:radial-gradient(ellipse at 10% 0%,rgba(161,138,247,.19),transparent 35%),radial-gradient(ellipse at 100% 30%,rgba(77,156,230,.12),transparent 30%),var(--bg);padding:calc(12px + env(safe-area-inset-top)) 16px calc(18px + env(safe-area-inset-bottom));}
+button,input,select{font:inherit}button{cursor:pointer;touch-action:manipulation}
+.app{width:min(100%,760px);margin:0 auto}
+.topbar{display:flex;align-items:center;justify-content:space-between;margin:3px 2px 20px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:850;font-size:19px;letter-spacing:-.5px}
+.brandmark{width:38px;height:38px;border-radius:13px;background:linear-gradient(140deg,var(--accent),#bd8af5);display:grid;place-items:center;color:white;box-shadow:0 8px 18px #7667e844;font-size:20px}
+.top-actions{display:flex;gap:8px}
+.icon-btn{width:42px;height:42px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--text);font-size:18px}
+.screen{display:none;animation:screenIn .32s ease both}.screen.active{display:block}
+@keyframes screenIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+h1{font-size:clamp(29px,7vw,43px);line-height:1.07;letter-spacing:-1.6px;margin:6px 0 10px}
+h2{font-size:22px;letter-spacing:-.6px;margin:0 0 14px}
+h3{font-size:16px;margin:0 0 10px}
+p{color:var(--muted);line-height:1.5;margin:6px 0 16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);padding:20px;margin:14px 0}
+.hero{padding:27px 22px;background:linear-gradient(135deg,rgba(118,103,232,.16),rgba(161,138,247,.07)),var(--surface);overflow:hidden;position:relative}
+.hero:after{content:"🎉";position:absolute;right:17px;top:17px;font-size:43px;opacity:.72;transform:rotate(12deg)}
+.eyebrow{font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+.btn{border:0;border-radius:16px;padding:15px 19px;font-weight:800;min-height:52px;color:white;background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 9px 20px #7667e833;transition:transform .15s,filter .15s;width:100%}
+.btn:active{transform:scale(.98);filter:brightness(.96)}
+.btn.secondary{background:var(--solid);color:var(--text);border:1px solid var(--line);box-shadow:none}
+.btn.ghost{background:transparent;color:var(--muted);box-shadow:none;border:1px solid var(--line)}
+.btn.success{background:linear-gradient(135deg,#159d72,#48c79b)}
+.btn.danger{background:linear-gradient(135deg,#df536c,#f08b8c)}
+.btn.small{width:auto;min-height:40px;padding:9px 13px;border-radius:12px;font-size:13px}
+.btnrow{display:flex;gap:10px}.btnrow>*{flex:1}
+.stack{display:grid;gap:11px}
+.field{display:grid;gap:7px;margin:12px 0}
+.field label,.field-label{font-size:13px;font-weight:750;color:var(--muted)}
+input[type=text],input[type=number],select{width:100%;min-height:48px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--solid);color:var(--text);outline:none}
+input:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px #8c7df329}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{display:flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:14px;background:var(--solid);padding:11px 13px;font-weight:700;font-size:14px;color:var(--text);user-select:none}
+.pill input{accent-color:var(--accent);width:17px;height:17px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.muted{color:var(--muted)}.tiny{font-size:12px}.divider{height:1px;background:var(--line);margin:16px 0}
+.player-edit{display:grid;grid-template-columns:1fr 64px 44px;gap:8px;align-items:center;margin:9px 0}
+.player-edit input{min-width:0}.avatar-select{height:48px;border:1px solid var(--line);border-radius:14px;background:var(--solid);font-size:22px;text-align:center;color:var(--text)}
+.remove{height:44px;border:0;border-radius:13px;background:rgba(237,97,118,.12);color:var(--red);font-size:20px}
+.score-list{display:grid;gap:8px}
+.score-row{display:flex;align-items:center;gap:10px;padding:11px 13px;border:1px solid var(--line);border-radius:15px;background:var(--solid)}
+.score-row.current{border-color:var(--accent);box-shadow:0 0 0 2px #8d7cff24}
+.avatar{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:var(--bg);font-size:21px;flex:none}
+.score-name{font-weight:750;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.score-points{font-size:20px;font-weight:900;font-variant-numeric:tabular-nums}
+.turn-tag{font-size:10px;font-weight:900;color:var(--accent);letter-spacing:.7px}
+.category-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.cat{padding:13px 5px;border-radius:16px;border:1px solid var(--line);background:var(--solid);text-align:center;font-weight:750;font-size:13px}
+.cat .emoji{display:block;font-size:25px;margin-bottom:5px}.cat.draw{border-color:var(--draw)}.cat.describe{border-color:var(--describe)}.cat.mime{border-color:var(--mime)}
+.game-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.turn-player{font-size:13px;color:var(--muted)}.turn-player strong{display:block;color:var(--text);font-size:18px}
+.timer-wrap{display:grid;place-items:center;margin:14px auto 18px}
+.timer{width:148px;height:148px;position:relative;display:grid;place-items:center}
+.timer svg{position:absolute;inset:0;transform:rotate(-90deg);width:100%;height:100%}
+.timer circle{fill:none;stroke-width:9}.timer .track{stroke:var(--line)}.timer .progress{stroke:var(--green);stroke-linecap:round;transition:stroke-dashoffset .3s linear,stroke .3s}
+.timer-number{font-size:43px;font-weight:900;letter-spacing:-2px;font-variant-numeric:tabular-nums}
+.timer-caption{font-size:11px;color:var(--muted);font-weight:750;letter-spacing:1px}
+.timer.urgent{animation:pulse .8s infinite}.timer.urgent .progress{stroke:var(--red)}@keyframes pulse{50%{transform:scale(1.035)}}
+.flip-scene{perspective:1000px;min-height:185px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.word-card{position:relative;min-height:185px;transform-style:preserve-3d;transition:transform .48s cubic-bezier(.2,.7,.2,1);border-radius:24px}
+.word-card.revealed{transform:rotateY(180deg)}
+.word-face{position:absolute;inset:0;backface-visibility:hidden;border-radius:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:22px;border:1px solid var(--line);box-shadow:var(--shadow)}
+.word-front{background:linear-gradient(145deg,var(--solid),var(--bg))}
+.word-back{transform:rotateY(180deg);background:linear-gradient(140deg,#7667e8,#a78bf5);color:white;border:0}
+.word-front .lock{font-size:36px;margin-bottom:8px}.word-front strong{font-size:18px}.word-front small{opacity:.7;margin-top:6px}
+.word-value{font-size:clamp(24px,6vw,34px);font-weight:900;line-height:1.16;overflow-wrap:anywhere}
+.word-meta{font-size:12px;opacity:.82;margin-top:11px;font-weight:750}
+.category-banner{padding:10px 14px;border-radius:13px;font-weight:800;text-align:center;margin:12px 0;background:var(--solid);border:1px solid var(--line)}
+.category-banner.draw{color:var(--draw)}.category-banner.describe{color:var(--describe)}.category-banner.mime{color:var(--mime)}
+.rule-note{padding:12px 14px;border-radius:14px;background:rgba(240,184,76,.12);font-size:13px;line-height:1.45;color:var(--text);margin:12px 0}
+.canvas-wrap{display:none;margin:12px 0}.canvas-wrap.show{display:block}
+#drawCanvas{width:100%;height:260px;display:block;background:#fff;border-radius:16px;border:1px solid var(--line);touch-action:none}
+.canvas-tools{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:9px 0}
+.tool{height:39px;min-width:39px;border:1px solid var(--line);border-radius:11px;background:var(--solid);color:var(--text);font-size:17px}
+.tool.active{outline:2px solid var(--accent)}
+input[type=color]{width:40px;height:39px;padding:3px;border:1px solid var(--line);border-radius:10px;background:var(--solid)}
+input[type=range]{accent-color:var(--accent);width:100px}
+.wheel{width:140px;height:140px;margin:8px auto 16px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--draw) 0 33%,var(--describe) 33% 66%,var(--mime) 66%);box-shadow:0 12px 30px #7667e833;position:relative;animation:wheelSpin 1.15s cubic-bezier(.15,.7,.2,1) both}
+.wheel:before{content:"";position:absolute;inset:12px;border-radius:50%;background:var(--solid)}
+.wheel span{z-index:1;font-size:39px}@keyframes wheelSpin{from{transform:rotate(-720deg)}to{transform:rotate(0)}}
+.result-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.result-actions .wide{grid-column:1/-1}
+.toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom));left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--text);color:var(--bg);padding:12px 17px;border-radius:14px;font-weight:750;font-size:13px;transition:.25s;z-index:20;max-width:90%;text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}
+.stats-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.stat{padding:15px;border-radius:16px;background:var(--solid);border:1px solid var(--line)}.stat strong{font-size:24px;display:block}.stat span{font-size:12px;color:var(--muted)}
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:30}.confetti i{position:absolute;top:-15px;width:9px;height:15px;border-radius:3px;animation:fall 3s linear forwards}@keyframes fall{to{transform:translateY(110vh) rotate(780deg);opacity:.2}}
+.switch{position:relative;width:48px;height:28px;display:inline-block}.switch input{opacity:0;width:0;height:0}.slider{position:absolute;inset:0;border-radius:30px;background:#aaa;transition:.2s}.slider:before{content:"";position:absolute;width:22px;height:22px;left:3px;top:3px;background:white;border-radius:50%;transition:.2s}.switch input:checked+.slider{background:var(--accent)}.switch input:checked+.slider:before{transform:translateX(20px)}
+@media(min-width:620px){body{padding-left:24px;padding-right:24px}.card{padding:24px}.hero{padding:34px}.timer{width:164px;height:164px}.flip-scene,.word-card{min-height:210px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
 </head>
-<body><main>
-<header><div class="pill">PÁRTY HRA</div><h1>Aktivity</h1><p class="sub">Opisuj alebo predvádzaj pantomímou. Jedno zariadenie, dvaja a viac hráčov alebo tímov.</p></header>
+<body>
+<div class="app">
+<header class="topbar">
+  <div class="brand"><div class="brandmark">🎲</div> AKTIVITY <span class="muted" style="font-size:11px;font-weight:650">PÁRTY HRA</span></div>
+  <div class="top-actions"><button class="icon-btn" id="themeBtn" aria-label="Prepnúť vzhľad">◐</button><button class="icon-btn" id="soundBtn" aria-label="Zvuk">🔊</button></div>
+</header>
 
-<section class="panel hidden" id="resumeBox">
-<h2>Našla sa rozohraná hra</h2>
-<p class="muted" id="resumeInfo"></p>
-<div class="row"><button id="resume">Pokračovať v hre</button><button id="discard" class="secondary">Zahodiť a začať novú</button></div>
+<!-- ÚVOD -->
+<section class="screen active" id="home">
+  <div class="card hero">
+    <div class="eyebrow">Večer plný smiechu</div>
+    <h1>Ukáž, opíš,<br>nakresli!</h1>
+    <p>Rozhýb partiu. Predveď slovo, nakresli ho alebo ho opíš bez zakázaných slov.</p>
+    <button class="btn" id="newGameBtn">＋ Nová hra</button>
+    <button class="btn secondary" id="continueBtn" style="margin-top:10px;display:none">▶ Pokračovať v hre</button>
+  </div>
+  <div class="card">
+    <div class="row"><h2>Rýchle pravidlá</h2><span>⏱️</span></div>
+    <div class="score-list">
+      <div class="row"><span>🎨 Kreslenie</span><span class="muted tiny">Bez písmen a číslic</span></div>
+      <div class="row"><span>🗣️ Opis</span><span class="muted tiny">Bez slova a odvodenín</span></div>
+      <div class="row"><span>🎭 Pantomíma</span><span class="muted tiny">Bez rozprávania</span></div>
+    </div>
+  </div>
+  <p class="tiny" style="text-align:center">Funguje offline · Hra sa ukladá v tomto zariadení</p>
 </section>
 
-<section class="panel" id="setup">
-<h2>1. Nastavte hru</h2>
-<div class="grid2">
-<div><label for="mode">Režim</label><select id="mode"><option value="teams">Tímy – body získa celý tím</option><option value="players">Jednotlivci – body dostane aj hádač</option></select></div>
-<div><label for="teamCount">Počet tímov / hráčov</label><select id="teamCount"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></div>
-<div><label for="timeLimit">Čas na kartičku</label><select id="timeLimit"><option value="30">30 sekúnd</option><option value="60" selected>60 sekúnd</option><option value="90">90 sekúnd</option><option value="120">120 sekúnd</option></select></div>
-<div><label for="rounds">Dĺžka hry</label><select id="rounds"><option value="1">1 kolo</option><option value="3" selected>3 kolá</option><option value="5">5 kôl</option><option value="10">10 kôl</option><option value="0">Bez limitu (kolá koncí hráči)</option></select></div>
-<div><label for="sound">Zvuk na konci času</label><select id="sound"><option value="1">Zapnutý</option><option value="0">Vypnutý</option></select></div>
+<!-- NASTAVENIE -->
+<section class="screen" id="setup">
+  <div class="row"><div><div class="eyebrow">Pripravte sa</div><h1>Nová hra</h1></div><button class="btn small secondary" data-go="home">✕</button></div>
+  <div class="card">
+    <h2>Hráči / tímy</h2>
+    <div id="playersEditor"></div>
+    <button class="btn secondary" id="addPlayerBtn">＋ Pridať hráča / tím</button>
+    <p class="tiny">Aspoň dvaja. Každý hráč hrá za seba alebo za svoj tím.</p>
+  </div>
+  <div class="card">
+    <h2>Kategórie</h2>
+    <div class="category-strip">
+      <label class="cat draw"><input type="checkbox" class="cat-check" value="draw" checked><span class="emoji">🎨</span>Kreslenie</label>
+      <label class="cat describe"><input type="checkbox" class="cat-check" value="describe" checked><span class="emoji">🗣️</span>Opis</label>
+      <label class="cat mime"><input type="checkbox" class="cat-check" value="mime" checked><span class="emoji">🎭</span>Pantomíma</label>
+    </div>
+    <div class="divider"></div>
+    <h3>Obtiažnosti (body = číslo)</h3>
+    <div class="pills">
+      <label class="pill"><input type="checkbox" class="diff-check" value="3" checked>3</label>
+      <label class="pill"><input type="checkbox" class="diff-check" value="4" checked>4</label>
+      <label class="pill"><input type="checkbox" class="diff-check" value="5" checked>5</label>
+      <label class="pill"><input type="checkbox" class="diff-check" value="6" checked>6</label>
+      <label class="pill"><input type="checkbox" class="diff-check" value="7" checked>7</label>
+    </div>
+    <div class="field"><label for="timerSetting">Čas na ťah: <strong id="timerLabel">60 s</strong></label><input id="timerSetting" type="range" min="30" max="180" step="10" value="60"></div>
+    <div class="field"><label for="skipSetting">Preskočenie – penalizácia bodov</label><select id="skipSetting"><option value="0">Bez penalizácie</option><option value="1">−1 bod</option><option value="2">−2 body</option></select></div>
+    <div class="field"><label for="endMode">Koniec hry</label><select id="endMode"><option value="none">Bez automatického konca</option><option value="score">Cieľové skóre</option><option value="rounds">Počet kôl</option></select></div>
+    <div class="field" id="endValueWrap" style="display:none"><label for="endValue">Hodnota</label><input id="endValue" type="number" min="1" value="30"></div>
+  </div>
+  <div class="card">
+    <div class="row"><h2>Možnosti</h2><span>⚙️</span></div>
+    <div class="row"><div><strong>Riziko pred slovom</strong><div class="tiny muted">Vyber si bodovú hodnotu pred odkrytím.</div></div><label class="switch"><input type="checkbox" id="riskSetting"><span class="slider"></span></label></div>
+    <div class="divider"></div>
+    <div class="row"><div><strong>Zvukové efekty</strong></div><label class="switch"><input type="checkbox" id="soundSetting" checked><span class="slider"></span></label></div>
+    <div class="divider"></div>
+    <div class="row"><div><strong>Vibrácie</strong></div><label class="switch"><input type="checkbox" id="vibrateSetting" checked><span class="slider"></span></label></div>
+    <div class="divider"></div>
+    <h3>Vlastné slová</h3>
+    <div class="field"><input type="text" id="customWord" placeholder="Napíš vlastné slovo alebo spojenie"></div>
+    <div class="row"><select id="customDiff" style="max-width:110px"><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select><button class="btn small secondary" id="addWordBtn">＋ Pridať slovo</button></div>
+    <div id="customWordCount" class="tiny muted" style="margin-top:9px"></div>
+    <div class="divider"></div>
+    <div class="row"><div><strong>Tmavý režim</strong><div class="tiny muted">Automaticky podľa systému alebo ručne.</div></div><select id="themeSetting" style="width:125px"><option value="auto">Automaticky</option><option value="light">Svetlý</option><option value="dark">Tmavý</option></select></div>
+  </div>
+  <button class="btn" id="startGameBtn">Začať hru →</button>
+</section>
+
+<!-- PRÍPRAVA ŤAHU -->
+<section class="screen" id="ready">
+  <div class="eyebrow">Ďalší ťah</div><h1 id="readyTitle">Pripravený?</h1>
+  <p id="readySubtitle">Odovzdaj zariadenie hráčovi.</p>
+  <div class="card" style="text-align:center">
+    <div class="avatar" id="readyAvatar" style="width:66px;height:66px;font-size:34px;margin:0 auto 10px">🦊</div>
+    <h2 id="readyPlayer">Hráč 1</h2>
+    <div class="wheel" id="wheel"><span>🎲</span></div>
+    <div id="chosenCategory" class="category-banner">Losujem kategóriu…</div>
+    <div class="rule-note" id="ruleNote"></div>
+    <div id="riskArea" style="display:none;margin:14px 0">
+      <div class="field"><label for="riskDiff">Zvoľ obtiažnosť a počet bodov</label><select id="riskDiff"></select></div>
+    </div>
+    <button class="btn" id="revealBtn">Podržať a odkryť slovo</button>
+    <p class="tiny" style="margin:10px 0 0">Slovo uvidí iba vysvetľujúci. Po pustení sa opäť skryje.</p>
+  </div>
+  <button class="btn secondary" id="readyBackBtn">Späť na úvod</button>
+</section>
+
+<!-- HERNÁ OBRAZOVKA -->
+<section class="screen" id="play">
+  <div class="game-head">
+    <div class="turn-player">NA RADE JE<strong id="playPlayer">Hráč</strong></div>
+    <button class="btn small secondary" id="pauseBtn">Ⅱ Pauza</button>
+  </div>
+  <div id="scoreBoard" class="score-list"></div>
+  <div class="timer-wrap">
+    <div class="timer" id="timerCircle">
+      <svg viewBox="0 0 120 120"><circle class="track" cx="60" cy="60" r="52"/><circle class="progress" id="timerProgress" cx="60" cy="60" r="52" stroke-dasharray="326.73" stroke-dashoffset="0"/></svg>
+      <div style="text-align:center"><div class="timer-number" id="timerNumber">60</div><div class="timer-caption">SEKÚND</div></div>
+    </div>
+  </div>
+  <div class="category-banner" id="playCategory">🎨 Kreslenie</div>
+  <div class="flip-scene" id="flipScene">
+    <div class="word-card" id="wordCard">
+      <div class="word-face word-front"><div class="lock">🔒</div><strong>Slovo je skryté</strong><small>Podrž kartičku pre opätovné odkrytie</small></div>
+      <div class="word-face word-back"><div class="word-value" id="playWord">Slovo</div><div class="word-meta" id="playWordMeta">5 bodov</div></div>
+    </div>
+  </div>
+  <div class="canvas-wrap" id="canvasWrap">
+    <div class="canvas-tools">
+      <input type="color" id="penColor" value="#202039" aria-label="Farba pera">
+      <button class="tool active" id="penTool" title="Pero">✏️</button><button class="tool" id="eraserTool" title="Guma">◻️</button>
+      <input type="range" id="penSize" min="2" max="24" value="5" aria-label="Hrúbka čiary">
+      <button class="tool" id="undoDraw" title="Späť">↶</button><button class="tool" id="clearDraw" title="Vymazať">🗑️</button>
+    </div>
+    <canvas id="drawCanvas"></canvas>
+  </div>
+  <p class="tiny" style="text-align:center">Ak slovo uhádnu, potvrď výsledok. Kresli bez písmen a číslic.</p>
+  <div class="result-actions">
+    <button class="btn success" id="guessedBtn">✓ Uhádnuté</button>
+    <button class="btn danger" id="missedBtn">✕ Neuhádnuté</button>
+    <button class="btn secondary wide" id="skipBtn">↷ Preskočiť</button>
+  </div>
+</section>
+
+<!-- PAUZA -->
+<section class="screen" id="paused">
+  <div class="card" style="text-align:center;padding:36px 22px">
+    <div style="font-size:48px">☕</div><h1>Pauza</h1><p>Časovač je pozastavený. Vydýchnite si!</p>
+    <button class="btn" id="resumeBtn">Pokračovať</button>
+    <button class="btn secondary" id="quitBtn" style="margin-top:10px">Ukončiť hru</button>
+  </div>
+</section>
+
+<!-- VÝSLEDOK -->
+<section class="screen" id="finish">
+  <div class="card hero" style="text-align:center">
+    <div style="font-size:52px">🏆</div><div class="eyebrow">Koniec hry</div><h1 id="winnerTitle">Víťaz!</h1><p id="winnerSub">Skvelá hra!</p>
+  </div>
+  <div class="card"><h2>Štatistiky</h2><div class="stats-grid" id="statsGrid"></div></div>
+  <div class="card"><h2>Konečné skóre</h2><div class="score-list" id="finalScores"></div></div>
+  <button class="btn" id="restartBtn">↻ Nová hra</button>
+</section>
 </div>
-<div id="teamNames" class="teams" style="margin-top:10px"></div>
-<div class="row" style="margin-top:14px"><button id="startGame">Začať hru</button></div>
-</section>
+<div class="toast" id="toast"></div><div class="confetti" id="confetti"></div>
 
-<section id="game" class="hidden">
-<div class="panel" id="topPanel">
-<div class="row" style="align-items:flex-start"><div><div class="muted">PRÁVE JE NA ŤAHU</div><div id="currentTeam" class="score">Tím 1</div></div><div style="text-align:right"><div class="muted">KOLO</div><div class="score" id="round">1</div></div></div>
-<div id="scoreboard" class="teams" style="margin-top:14px"></div>
-<div class="row" style="margin-top:12px"><button id="quit" class="secondary">Ukončiť hru a zobraziť výsledky</button></div>
-</div>
-
-<section class="panel" id="choosePanel">
-<h2>2. Vyberte úroveň kartičky</h2>
-<p class="muted">Ťažšia úroveň prináša viac bodov.</p>
-<div class="levels">
-<button class="level" data-level="3">3<span>ľahká</span></button>
-<button class="level" data-level="4">4<span>stredná</span></button>
-<button class="level" data-level="5">5<span>ťažká</span></button>
-</div>
-<label for="category">Spôsob predvádzania</label>
-<select id="category"><option value="Opis">Opis</option><option value="Pantomíma">Pantomíma</option><option value="Náhodne">Náhodne (opis alebo pantomíma)</option></select>
-<p class="notice">Kartičku zatiaľ nikomu neukazujte. Keď má zariadenie v ruke hráč, ktorý ju ide predvádzať, stlačte tlačidlo nižšie.</p>
-<button id="prepare" class="gold" disabled>Hráč má zariadenie – pripraviť kartičku</button>
-</section>
-
-<section class="panel hidden" id="playPanel">
-<h2>3. Súkromná kartička</h2>
-<p class="notice">Podržte zariadenie tak, aby displej videl iba aktívny hráč. Ostatní nech sa nepozerajú.</p>
-<div id="card" class="card hidden"><div class="meta" id="cardMeta"></div><div class="word" id="cardWord"></div><div id="cardHint" class="hint"></div></div>
-<div class="row" style="margin-top:12px">
-<button id="toggleCard" class="gold">Zobraziť kartičku</button>
-</div>
-<div id="timerArea" class="hidden">
-<div class="timer" id="timer">1:00</div>
-<div class="row"><button id="startTimer">Som pripravený – spustiť čas</button><button id="pauseTimer" class="secondary hidden">Pozastaviť</button></div>
-<p class="muted" id="timerStatus">Čas sa spustí až po potvrdení hráča.</p>
-</div>
-<div class="row" style="margin-top:14px"><button id="success" disabled>Uhádnuté – pridať body</button><button id="skip" class="secondary" disabled>Iná kartička (−1 bod)</button></div>
-</section>
-
-<section class="panel hidden" id="guesserPanel">
-<h2>Kto uhádol?</h2>
-<p class="muted">Body dostane predvádzajúci aj hráč, ktorý uhádol.</p>
-<div id="guesserList" class="teams"></div>
-<div class="row" style="margin-top:12px"><button id="cancelGuess" class="secondary">Späť – omylom som stlačil</button></div>
-</section>
-
-<section class="panel hidden" id="resultPanel">
-<h2 id="resultTitle"></h2>
-<p id="resultText"></p>
-<div class="result-word" id="resultWord"></div>
-<button id="nextTurn">Ďalší tím</button>
-</section>
-
-<section class="panel hidden" id="endPanel">
-<h2 id="endTitle"></h2>
-<div id="ranking" class="teams" style="margin-bottom:14px"></div>
-<div class="row"><button id="rematch">Odveta (rovnaké zloženie)</button><button id="newGame" class="secondary">Nová hra</button></div>
-</section>
-</section>
-<footer>Hrajte férovo – kartičku ukazuje iba aktívny hráč.</footer>
-</main>
 <script>
-const decks={
-"Opis":{
-3:["Jablko","Zubná kefka","Dážď","Bicykel","Pizza","Kniha","Mačka","Budík","Slnečné okuliare","Zmrzlina","Vlak","Dáždnik","Vankúš","Kľúč","Banán","Televízor","Pes","Lopta","Hodinky","Ponožka","Chlieb","Mesiac","Auto","Strom","Lyžica","Okno","Čokoláda","Ruksak"],
-4:["Semafor","Horská dráha","Vysávač","Snehuliak","Detektív","Kempovanie","Ponorka","Čarodejník","Mikrofón","Maják","Socha slobody","Knižnica","Tornádo","Robotický vysávač","Hasičské auto","Lekáreň","Vianočný stromček","Cirkus","Pirát","Letisko","Kaderníčka","Dúha","Zrkadlo","Vodopád","Skateboard","Parašutista"],
-5:["Polárna žiara","Časová kapsula","Neviditeľný plášť","Čierna diera","Archeológ","Sklenený strop","Dvojitý agent","Mestská legenda","Ekologická stopa","Gravitačná vlna","Inflácia","Demokracia","Nostalgia","Déjà vu","Kolobeh vody","Sebavedomie","Perpetuum mobile","Sociálna sieť","Klimatická zmena","Umelá inteligencia"]
-},
-"Pantomíma":{
-3:["Umývanie zubov","Hra na gitaru","Plávanie","Kýchanie","Varenie polievky","Venčenie psa","Jazda na koni","Fotografovanie","Spánok","Korčuľovanie","Lietanie","Tlieskanie","Jedenie špagiet","Česanie vlasov","Plač","Smiech","Telefonovanie","Kosenie trávy","Čítanie knihy","Veslovanie"],
-4:["Chytanie motýľa","Stavanie snehuliaka","Rozbitý robot","Dirigovanie orchestra","Zaseknutý výťah","Lov na ryby","Baletka","Zubár","Hasič","Surfovanie","Kúzelnícky trik","Preteky v behu","Žonglovanie","Parkovanie auta","Lezenie na skalu","Pečenie koláča","Strihanie vlasov","Fúkanie bubliny zo žuvačky","Ospalý študent v škole","Vyťahovanie auta z blata"],
-5:["Chôdza po mesiaci","Útek pred dinosaurom","Socha, ktorá ožila","Neviditeľný bubeník","Tajný špión na misii","Človek uväznený v časovej slučke","Lietadlo v turbulencii","Operácia na diaľku","Premena na vlkolaka","Víťazný športový komentátor","Nenápadný zlodej v múzeu","Obrovský pavúk na ramene","Kapitán tonúcej lode","Astronaut v beztiažnom stave","Zápas sumo"]
-}};
-
-const KEY="aktivity_hra_v2";
-const $=id=>document.getElementById(id);
-const bodyWord=n=>n===1?"bod":(n>=2&&n<=4)?"body":"bodov";
-let S=null;                     // stav hry (ukladá sa)
-let level=0,card=null,remaining=0,endAt=0,tick=null,running=false,everRevealed=false,cardVisible=false,started=false;
-let wakeLock=null,audioCtx=null;
-
-/* ---------- ukladanie ---------- */
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
-function loadSave(){try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}}
-function clearSave(){try{localStorage.removeItem(KEY)}catch(e){}}
-function validSave(s){return !!s&&Array.isArray(s.teams)&&s.teams.length>=2&&s.teams.every(t=>t&&typeof t.name==="string"&&Number.isFinite(t.score))&&Number.isInteger(s.turn)&&s.turn>=0&&s.turn<s.teams.length&&Number.isInteger(s.round)&&s.round>=1&&Number.isFinite(s.time)&&s.time>0&&Number.isFinite(s.maxRounds)&&(s.mode==="teams"||s.mode==="players")&&!!s.seen&&typeof s.seen==="object"}
-
-/* ---------- panely ---------- */
-const PANELS=["choosePanel","playPanel","guesserPanel","resultPanel","endPanel"];
-function showPanel(n){PANELS.forEach(p=>$(p).classList.toggle("hidden",p!==n))}
-
-/* ---------- nastavenie ---------- */
-const modeLabel=()=>$("mode").value==="players"?"Hráč":"Tím";
-function renderNames(){
-  const n=+$("teamCount").value,old=[...$("teamNames").querySelectorAll("input")].map(x=>x.value),lab=modeLabel();
-  $("teamNames").innerHTML="";
-  for(let i=0;i<n;i++){
-    const wrap=document.createElement("div");wrap.className="team";
-    const l=document.createElement("label");l.textContent=lab+" "+(i+1);
-    const inp=document.createElement("input");inp.maxLength=20;inp.setAttribute("aria-label","Názov "+(i+1));
-    const prev=old[i];
-    inp.value=(prev!==undefined&&!/^(Tím|Hráč) \d+$/.test(prev.trim()))?prev:lab+" "+(i+1);
-    wrap.append(l,inp);$("teamNames").append(wrap);
-  }
-}
-$("teamCount").addEventListener("change",renderNames);
-$("mode").addEventListener("change",renderNames);
-renderNames();
-
-function newState(teams,cfg){
-  return {teams,turn:0,round:1,mode:cfg.mode,time:cfg.time,maxRounds:cfg.maxRounds,sound:cfg.sound,seen:{}};
-}
-$("startGame").onclick=()=>{
-  const lab=modeLabel();
-  const teams=[...$("teamNames").querySelectorAll("input")].map((x,i)=>({name:x.value.trim()||lab+" "+(i+1),score:0}));
-  S=newState(teams,{mode:$("mode").value,time:+$("timeLimit").value,maxRounds:+$("rounds").value,sound:$("sound").value==="1"});
-  begin();
-};
-function begin(){
-  $("resumeBox").classList.add("hidden");
-  $("setup").classList.add("hidden");
-  $("game").classList.remove("hidden");
-  $("topPanel").classList.remove("hidden");
-  startTurn();
-}
-function startTurn(){
-  stopTimer();level=0;card=null;
-  document.querySelectorAll(".level").forEach(x=>x.classList.remove("selected"));
-  $("prepare").disabled=true;
-  showPanel("choosePanel");updateBoard();save();
-}
-
-/* ---------- pokračovanie rozohranej hry ---------- */
-(function(){
-  const s=loadSave();
-  if(validSave(s)){
-    $("resumeBox").classList.remove("hidden");
-    const lead=[...s.teams].sort((a,b)=>b.score-a.score)[0];
-    $("resumeInfo").textContent=`${s.teams.length} ${s.mode==="players"?"hráčov":"tímov"}, kolo ${s.round}`+(s.maxRounds?` z ${s.maxRounds}`:"")+`. Vedie: ${lead.name} (${lead.score} ${bodyWord(lead.score)}).`;
-    $("resume").onclick=()=>{S=s;begin()};
-    $("discard").onclick=()=>{clearSave();$("resumeBox").classList.add("hidden")};
-  }
+"use strict";
+/* =========================================================
+   SLOVNÁ ZÁSOBA — generovaná z tematických základov.
+   5 × 400 = 2 000 unikátnych slovenských spojení. Rozšírte
+   zoznamy prídavných mien alebo podstatných mien podľa chuti.
+   ========================================================= */
+const SLOVNA_ZASOBA = (() => {
+ const adj = ["veselý","smutný","zvedavý","unavený","rýchly","pomalý","obrovský","miniatúrny","farebný","tajomný","zabudnutý","slávny","nešikovný","šikovný","hladný","smädný","odvážny","bojazlivý","rozospatý","zamrznutý","horúci","studený","mokrý","suchý","hlasný","tichý","starobylý","moderný","pokazený","čarovný","lietajúci","plávajúci","skákajúci","spiaci","nahnevaný","prekvapený","zlatý","strieborný","drevený","kovový","papierový","gumový","priehľadný","obrovitý","malinký","zvláštny","záhadný","neviditeľný","chlpatý","pruhovaný","bodkovaný","okrúhly","hranatý","krivý","rovný","mäkký","tvrdý","voňavý","smradľavý","sladký","kyslý","horký","slaný","vesmírny","podmorský","lesný","mestský","dedinský","popletený","zmätený","namosúrený","usmiaty","zamotaný","rozbitý","čistý","špinavý","športový","umelecký","kúzelný"];
+ const sets = {
+  3:["pes","mačka","stôl","vlak","chlieb"],
+  4:["bicykel","komín","kufor","banán","klobúk"],
+  5:["vysávač","mikrofón","maják","kaktus","zmrzlinár"],
+  6:["parník","detektor","skafander","akvárium","žonglér"],
+  7:["kompas","planetárium","harmonogram","labyrint","archeológ"]
+ };
+ const out={3:[],4:[],5:[],6:[],7:[]};
+ for(const level of [3,4,5,6,7]){
+   for(let a=0;a<adj.length;a++) for(let n=0;n<sets[level].length;n++)
+     out[level].push(adj[a]+" "+sets[level][n]);
+ }
+ return out;
 })();
 
-/* ---------- tabuľa skóre ---------- */
-function updateBoard(){
-  $("currentTeam").textContent=S.teams[S.turn].name;
-  $("round").textContent=S.round+(S.maxRounds?" / "+S.maxRounds:"");
-  $("scoreboard").innerHTML="";
-  S.teams.forEach((t,i)=>{
-    const d=document.createElement("div");d.className="team"+(i===S.turn?" active":"");
-    const st=document.createElement("strong");st.textContent=t.name;
-    const sm=document.createElement("small");sm.textContent=t.score+" "+bodyWord(t.score);
-    const adj=document.createElement("div");adj.className="adj";
-    [["-1","−","Odpočítať bod"],["1","+","Pridať bod"]].forEach(([dv,txt,al])=>{
-      const b=document.createElement("button");b.className="secondary mini";b.textContent=txt;b.dataset.i=i;b.dataset.d=dv;b.setAttribute("aria-label",al+" – "+t.name);adj.append(b);
-    });
-    d.append(st,sm,adj);$("scoreboard").append(d);
-  });
+/* =========================================================
+   Stav hry a ukladanie
+   ========================================================= */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const STORE="aktivity_hra_v1";
+const defaults={players:[{name:"Tím Líšky",emoji:"🦊"},{name:"Tím Tigre",emoji:"🐯"}],categories:["draw","describe","mime"],diffs:[3,4,5,6,7],duration:60,skipPenalty:0,endMode:"none",endValue:30,risk:false,sound:true,vibrate:true,theme:"auto",customWords:[]};
+let settings={...defaults},game=null,timerId=null,remaining=60,turnStartedAt=0,pausedFrom="play",used={},deck=[],drawHistory=[],drawing=false,drawColor="#202039",eraser=false;
+const categoryInfo={draw:{label:"Kreslenie",emoji:"🎨",rule:"Kresli bez písmen, číslic, šípok a hovorenia. Ostatní hádajú."},describe:{label:"Opis",emoji:"🗣️",rule:"Nesmieš vysloviť hľadané slovo ani jeho odvodeniny. Nepoužívaj ani jeho časť."},mime:{label:"Pantomíma",emoji:"🎭",rule:"Nesmieš hovoriť, vydávať zvuky ani písať. Predveď slovo pohybom."}};
+function save(){try{localStorage.setItem(STORE,JSON.stringify({settings,game,used}));}catch(e){}}
+function load(){try{const x=JSON.parse(localStorage.getItem(STORE)||"null");if(x){settings={...defaults,...x.settings};game=x.game||null;used=x.used||{};}}catch(e){}}
+function show(id){$$(".screen").forEach(s=>s.classList.toggle("active",s.id===id));window.scrollTo({top:0,behavior:"smooth"});}
+function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2200);}
+function buzz(pattern=25){if(settings.vibrate&&navigator.vibrate)try{navigator.vibrate(pattern)}catch(e){}}
+let audioCtx=null;
+function beep(freq=520,duration=.09,type="sine"){if(!settings.sound)return;try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=type;o.frequency.value=freq;g.gain.setValueAtTime(.0001,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.12,audioCtx.currentTime+.01);g.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+duration);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+duration+.02)}catch(e){}}
+function setTheme(){const pref=settings.theme==="auto"?(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):settings.theme;document.documentElement.dataset.theme=pref;$("#themeSetting").value=settings.theme;}
+matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change",()=>{if(settings.theme==="auto")setTheme()});
+function syncSettingsUI(){
+ $("#timerSetting").value=settings.duration;$("#timerLabel").textContent=settings.duration+" s";$("#skipSetting").value=settings.skipPenalty;$("#endMode").value=settings.endMode;$("#endValue").value=settings.endValue;$("#endValueWrap").style.display=settings.endMode==="none"?"none":"grid";
+ $("#riskSetting").checked=settings.risk;$("#soundSetting").checked=settings.sound;$("#vibrateSetting").checked=settings.vibrate;$("#themeSetting").value=settings.theme;
+ $$(".cat-check").forEach(x=>x.checked=settings.categories.includes(x.value));$$(".diff-check").forEach(x=>x.checked=settings.diffs.includes(+x.value));
+ $("#customWordCount").textContent="Vlastné slová: "+settings.customWords.length;
+ $("#soundBtn").textContent=settings.sound?"🔊":"🔇";
 }
-$("scoreboard").onclick=e=>{
-  const b=e.target.closest("button[data-i]");if(!b)return;
-  const t=S.teams[+b.dataset.i];t.score=Math.max(0,t.score+(+b.dataset.d));
-  updateBoard();save();
-};
+function renderPlayers(){const host=$("#playersEditor");host.innerHTML="";settings.players.forEach((p,i)=>{const row=document.createElement("div");row.className="player-edit";row.innerHTML=`<input type="text" maxlength="24" aria-label="Meno hráča" value="${escapeHtml(p.name)}"><select class="avatar-select" aria-label="Avatar">${["🦊","🐯","🐼","🦁","🐸","🐙","🦄","🐵","🐧","🐨","🐻","🐰","🐲","🦋","⭐","🚀"].map(e=>`<option ${e===p.emoji?"selected":""}>${e}</option>`).join("")}</select><button class="remove" aria-label="Odstrániť">×</button>`;row.querySelector("input").addEventListener("input",e=>{settings.players[i].name=e.target.value;});row.querySelector("select").addEventListener("change",e=>settings.players[i].emoji=e.target.value);row.querySelector("button").onclick=()=>{if(settings.players.length<=2)return toast("Potrebujete aspoň dvoch hráčov.");settings.players.splice(i,1);renderPlayers()};host.append(row)});}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 
-/* ---------- výber kartičky ---------- */
-document.querySelectorAll(".level").forEach(b=>b.onclick=()=>{
-  level=+b.dataset.level;
-  document.querySelectorAll(".level").forEach(x=>x.classList.toggle("selected",x===b));
-  $("prepare").disabled=false;
-});
-function drawCard(cat,lvl){
-  const deck=decks[cat][lvl],key=cat+lvl;
-  let used=S.seen[key]||[];
-  let pool=deck.filter(w=>!used.includes(w));
-  if(!pool.length){used=[];pool=deck.slice()}
-  const word=pool[Math.floor(Math.random()*pool.length)];
-  S.seen[key]=[...used,word];save();
-  return {cat,level:lvl,word};
+/* Fisher–Yates a náhodný výber bez opakovania */
+function shuffle(a){const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b;}
+function buildDeck(){const pool=[];for(const d of settings.diffs){(SLOVNA_ZASOBA[d]||[]).forEach(w=>pool.push({word:w,diff:d}));}settings.customWords.forEach(x=>{if(settings.diffs.includes(+x.diff))pool.push({word:x.word,diff:+x.diff,custom:true})});deck=shuffle(pool);used={};}
+function nextWord(){if(!deck.length)buildDeck();let item=deck.pop();while(item&&used[item.word]){if(!deck.length)buildDeck();item=deck.pop();}if(!item)return {word:"veselý deň",diff:3};used[item.word]=true;return item;}
+function selectedCategories(){return settings.categories.length?settings.categories:["draw"];}
+function beginGame(){
+ settings.players.forEach((p,i)=>{p.name=p.name.trim()||"Hráč "+(i+1)});
+ settings.categories=$$(".cat-check:checked").map(x=>x.value);settings.diffs=$$(".diff-check:checked").map(x=>+x.value);
+ if(settings.players.length<2)return toast("Pridaj aspoň dvoch hráčov.");
+ if(!settings.categories.length)return toast("Vyber aspoň jednu kategóriu.");
+ if(!settings.diffs.length)return toast("Vyber aspoň jednu obtiažnosť.");
+ game={scores:settings.players.map(()=>0),turn:0,round:1,turns:0,guessed:0,missed:0,skipped:0,bestTurn:0,bestPlayer:0,lastPoints:0,active:null,history:[]};
+ buildDeck();save();prepareTurn();
 }
-$("prepare").onclick=()=>{
-  if(!level)return;
-  let cat=$("category").value;
-  if(cat==="Náhodne")cat=Math.random()<.5?"Opis":"Pantomíma";
-  card=drawCard(cat,level);
-  stopTimer();remaining=S.time;started=false;everRevealed=false;cardVisible=false;
-  showPanel("playPanel");renderPlay();
-};
+function currentPlayer(){return settings.players[game.turn%settings.players.length];}
+function prepareTurn(){
+ if(!game)return;clearInterval(timerId);remaining=settings.duration;
+ const p=currentPlayer();$("#readyAvatar").textContent=p.emoji;$("#readyPlayer").textContent=p.name;$("#readyTitle").textContent="Pripravený hráč "+p.name+"?";
+ $("#readySubtitle").textContent="Odovzdaj zariadenie hráčovi "+p.name+".";
+ $("#wheel").style.animation="none";void $("#wheel").offsetWidth;$("#wheel").style.animation="";
+ const cats=selectedCategories();const cat=cats[Math.floor(Math.random()*cats.length)];const info=categoryInfo[cat];
+ game.active={category:cat,item:null,points:null};$("#chosenCategory").textContent=info.emoji+" "+info.label;$("#chosenCategory").className="category-banner "+cat;$("#ruleNote").textContent=info.rule;
+ $("#riskArea").style.display=settings.risk?"block":"none";$("#riskDiff").innerHTML=settings.diffs.slice().sort((a,b)=>a-b).map(d=>`<option value="${d}">${d} bodov</option>`).join("");$("#riskDiff").value=settings.diffs.includes(5)?"5":String(Math.min(...settings.diffs));
+ $("#revealBtn").textContent="Podržať a odkryť slovo";$("#revealBtn").disabled=false;
+ save();show("ready");buzz(18);
+}
+function getChosenDiff(){return settings.risk?+$("#riskDiff").value:null;}
+function revealForReady(){if(!game.active.item){game.active.item=nextWord();game.active.points=getChosenDiff()||game.active.item.diff;}$("#revealBtn").textContent="Slovo: "+game.active.item.word+" · "+game.active.points+" b";$("#revealBtn").classList.add("success");}
+function concealReady(){if(game?.active?.item){$("#revealBtn").textContent="Podržať a odkryť slovo";$("#revealBtn").classList.remove("success")}}
+function startTurn(){
+ if(!game.active.item){game.active.item=nextWord();game.active.points=getChosenDiff()||game.active.item.diff;}
+ const item=game.active.item;$("#playPlayer").textContent=currentPlayer().emoji+" "+currentPlayer().name;
+ $("#playCategory").textContent=categoryInfo[game.active.category].emoji+" "+categoryInfo[game.active.category].label;$("#playCategory").className="category-banner "+game.active.category;
+ $("#playWord").textContent=item.word;$("#playWordMeta").textContent=game.active.points+" bodov · obtiažnosť "+item.diff;
+ $("#wordCard").classList.remove("revealed");$("#canvasWrap").classList.toggle("show",game.active.category==="draw");resetCanvas();
+ remaining=settings.duration;updateTimer();show("play");buzz(35);beep(640,.12);
+ timerId=setInterval(()=>{remaining=Math.max(0,remaining-1);updateTimer();if(remaining<=10&&remaining>0){if(remaining<=3){beep(360,.07,"triangle");buzz(12)}}if(remaining<=0){clearInterval(timerId);beep(180,.5,"sawtooth");buzz([100,60,100]);finishTurn("time")}},1000);
+}
+function updateTimer(){const ratio=remaining/settings.duration;$("#timerNumber").textContent=remaining;$("#timerProgress").style.strokeDashoffset=String(326.73*(1-ratio));$("#timerCircle").classList.toggle("urgent",remaining<=10);$("#timerNumber").style.color=remaining<=10?"var(--red)":"var(--text)";}
+function flip(showWord){$("#wordCard").classList.toggle("revealed",showWord);}
+function finishTurn(result){
+ clearInterval(timerId);timerId=null;flip(false);const p=game.turn%settings.players.length;const item=game.active.item;
+ let pts=0;if(result==="guessed"){pts=game.active.points;game.scores[p]+=pts;game.guessed++;if(pts>game.bestTurn){game.bestTurn=pts;game.bestPlayer=p;}}
+ else if(result==="missed")game.missed++;else if(result==="skip"){game.skipped++;pts=-settings.skipPenalty;game.scores[p]+=pts;}
+ game.turns++;game.history.push({player:settings.players[p].name,word:item?.word||"",result,points:pts,category:game.active.category});
+ game.lastPoints=pts;game.turn=(game.turn+1)%settings.players.length;if(game.turn===0)game.round++;
+ save();buzz(result==="guessed"?[40,35,70]:25);beep(result==="guessed"?760:260,.12);
+ if(checkEnd()){finishGame();return;}
+ prepareTurn();
+}
+function checkEnd(){if(settings.endMode==="score")return Math.max(...game.scores)>=settings.endValue;if(settings.endMode==="rounds")return game.round>settings.endValue;return false;}
+function pauseGame(){clearInterval(timerId);timerId=null;pausedFrom="play";show("paused");}
+function resumeGame(){show("play");timerId=setInterval(()=>{remaining=Math.max(0,remaining-1);updateTimer();if(remaining<=10&&remaining>0&&remaining<=3){beep(360,.07);buzz(12)}if(remaining<=0){clearInterval(timerId);finishTurn("time")}},1000);}
+function renderScore(target,final=false){target.innerHTML="";const order=settings.players.map((p,i)=>({p,i,score:game.scores[i]})).sort((a,b)=>b.score-a.score);order.forEach(({p,i,score})=>{const row=document.createElement("div");row.className="score-row"+(!final&&i===game.turn?" current":"");row.innerHTML=`<div class="avatar">${p.emoji}</div><div class="score-name">${escapeHtml(p.name)} ${!final&&i===game.turn?'<div class="turn-tag">NA RADE</div>':""}</div><div class="score-points">${score}</div>`;target.append(row)});}
+function finishGame(){
+ clearInterval(timerId);const max=Math.max(...game.scores),winners=settings.players.filter((p,i)=>game.scores[i]===max);
+ $("#winnerTitle").textContent=winners.length>1?"Remíza!":winners[0].emoji+" "+winners[0].name+" vyhráva!";
+ $("#winnerSub").textContent="Konečné skóre: "+max+" bodov · odohraných ťahov: "+game.turns;
+ $("#statsGrid").innerHTML=`<div class="stat"><strong>${game.guessed}</strong><span>Uhádnuté slová</span></div><div class="stat"><strong>${game.missed}</strong><span>Neuhádnuté</span></div><div class="stat"><strong>${game.skipped}</strong><span>Preskočené</span></div><div class="stat"><strong>${game.bestTurn}</strong><span>Najlepší ťah (${escapeHtml(settings.players[game.bestPlayer]?.name||"—")})</span></div>`;
+ renderScore($("#finalScores"),true);show("finish");confetti();save();
+}
+function confetti(){const host=$("#confetti");host.innerHTML="";for(let i=0;i<85;i++){const el=document.createElement("i");el.style.left=Math.random()*100+"%";el.style.background=["#7667e8","#e7a23b","#20a77a","#ed6176","#4d9ce6"][i%5];el.style.animationDelay=Math.random()*1.5+"s";el.style.animationDuration=2+Math.random()*2+"s";host.append(el)}setTimeout(()=>host.innerHTML="",5000);}
 
-/* ---------- hracia plocha ---------- */
-function renderTimer(){
-  $("timer").textContent=Math.floor(remaining/60)+":"+String(remaining%60).padStart(2,"0");
-  $("timer").classList.toggle("urgent",remaining<=10&&remaining>0);
-}
-function renderCard(){
-  if(!card)return;
-  $("cardMeta").textContent=`${card.cat} • úroveň ${card.level} • ${card.level} ${bodyWord(card.level)}`;
-  $("cardWord").textContent=card.word;
-  $("cardHint").textContent=card.cat==="Opis"?"Vysvetli pojem bez použitia samotného slova.":"Predveď pojem bez rozprávania a zvukov.";
-}
-function renderPlay(){
-  renderCard();renderTimer();
-  $("card").classList.toggle("hidden",!cardVisible);
-  $("toggleCard").textContent=cardVisible?"Schovať kartičku":"Zobraziť kartičku";
-  $("timerArea").classList.toggle("hidden",!everRevealed);
-  $("startTimer").classList.toggle("hidden",running);
-  $("pauseTimer").classList.toggle("hidden",!running);
-  $("startTimer").textContent=started?"Pokračovať":`Som pripravený – spustiť ${S.time} s`;
-  $("timerStatus").textContent=running?"Čas beží!":(started?"Čas je pozastavený.":"Čas sa spustí až po potvrdení hráča.");
-  $("success").disabled=!running;
-  $("skip").disabled=!everRevealed;
-}
-$("toggleCard").onclick=()=>{
-  cardVisible=!cardVisible;
-  if(cardVisible)everRevealed=true;
-  renderPlay();
-};
+/* =========================================================
+   Plátno: dotyk, myš, Apple Pencil; jednoduchá história ťahov
+   ========================================================= */
+const canvas=$("#drawCanvas"),ctx=canvas.getContext("2d");let drawingNow=false,lastPoint=null,undoStack=[];
+function resizeCanvas(){const rect=canvas.getBoundingClientRect();const old=canvas.width?canvas.toDataURL():null;canvas.width=Math.max(1,Math.floor(rect.width*devicePixelRatio));canvas.height=Math.floor(260*devicePixelRatio);ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);ctx.lineCap="round";ctx.lineJoin="round";if(old){const im=new Image();im.onload=()=>ctx.drawImage(im,0,0,rect.width,260);im.src=old;}else{ctx.fillStyle="#fff";ctx.fillRect(0,0,rect.width,260)}}
+function resetCanvas(){if(game.active.category==="draw"){undoStack=[];resizeCanvas();}}
+function point(e){const r=canvas.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top};}
+canvas.addEventListener("pointerdown",e=>{drawingNow=true;canvas.setPointerCapture(e.pointerId);undoStack.push(canvas.toDataURL());if(undoStack.length>20)undoStack.shift();lastPoint=point(e);ctx.beginPath();ctx.moveTo(lastPoint.x,lastPoint.y);ctx.strokeStyle=eraser?"#ffffff":drawColor;ctx.lineWidth=eraser?Math.max(18,+$("#penSize").value*3):+$("#penSize").value;});
+canvas.addEventListener("pointermove",e=>{if(!drawingNow)return;const p=point(e);ctx.lineTo(p.x,p.y);ctx.stroke();lastPoint=p;});
+function stopDraw(){drawingNow=false;lastPoint=null;}canvas.addEventListener("pointerup",stopDraw);canvas.addEventListener("pointercancel",stopDraw);
+function restoreCanvas(data){const im=new Image();im.onload=()=>{ctx.clearRect(0,0,canvas.width,canvas.height);ctx.fillStyle="#fff";ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(im,0,0,canvas.clientWidth,260)};im.src=data;}
+$("#penColor").oninput=e=>{drawColor=e.target.value;eraser=false;$("#penTool").classList.add("active");$("#eraserTool").classList.remove("active")};
+$("#penTool").onclick=()=>{eraser=false;$("#penTool").classList.add("active");$("#eraserTool").classList.remove("active")};
+$("#eraserTool").onclick=()=>{eraser=true;$("#eraserTool").classList.add("active");$("#penTool").classList.remove("active")};
+$("#undoDraw").onclick=()=>{const d=undoStack.pop();if(d)restoreCanvas(d)};
+$("#clearDraw").onclick=()=>{undoStack.push(canvas.toDataURL());ctx.fillStyle="#fff";ctx.fillRect(0,0,canvas.width,canvas.height)};
+window.addEventListener("resize",()=>{if($("#canvasWrap").classList.contains("show"))resizeCanvas()});
 
-/* ---------- časovač (podľa skutočného času, nie podľa počtu tikov) ---------- */
-function onTick(){
-  remaining=Math.max(0,Math.ceil((endAt-Date.now())/1000));
-  renderTimer();
-  if(remaining<=0){stopTimer();timeUp()}
-}
-function startTimer(){
-  if(running||remaining<=0||!card)return;
-  running=true;started=true;endAt=Date.now()+remaining*1000;
-  tick=setInterval(onTick,200);ensureAudio();lockScreen();renderPlay();
-}
-function stopTimer(){
-  if(tick)clearInterval(tick);tick=null;running=false;releaseLock();
-}
-$("startTimer").onclick=startTimer;
-$("pauseTimer").onclick=()=>{
-  if(!running)return;
-  remaining=Math.max(0,Math.ceil((endAt-Date.now())/1000));
-  stopTimer();renderPlay();
-};
-document.addEventListener("visibilitychange",()=>{if(running&&!document.hidden)onTick()});
-
-/* ---------- zvuk a zámok obrazovky ---------- */
-async function lockScreen(){
-  try{if(navigator.wakeLock&&!wakeLock){wakeLock=await navigator.wakeLock.request("screen");wakeLock.addEventListener("release",()=>{wakeLock=null})}}catch(e){}
-}
-function releaseLock(){try{if(wakeLock)wakeLock.release()}catch(e){}wakeLock=null}
-function ensureAudio(){
-  try{if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==="suspended")audioCtx.resume()}catch(e){}
-}
-function beep(){
-  try{if(navigator.vibrate)navigator.vibrate([200,100,200])}catch(e){}
-  if(!S.sound||!audioCtx)return;
-  try{
-    for(let i=0;i<3;i++){
-      const o=audioCtx.createOscillator(),g=audioCtx.createGain(),t=audioCtx.currentTime+i*.3;
-      o.frequency.value=880;o.connect(g);g.connect(audioCtx.destination);
-      g.gain.setValueAtTime(.2,t);g.gain.exponentialRampToValueAtTime(.001,t+.2);
-      o.start(t);o.stop(t+.22);
-    }
-  }catch(e){}
-}
-
-/* ---------- výsledok ťahu ---------- */
-const isLastTurn=()=>S.maxRounds>0&&S.turn===S.teams.length-1&&S.round===S.maxRounds;
-function showResult(title,text){
-  stopTimer();
-  $("resultTitle").textContent=title;
-  $("resultText").textContent=text;
-  $("resultWord").textContent=card?`Slovo: ${card.word}`:"";
-  $("nextTurn").textContent=isLastTurn()?"Zobraziť výsledky hry":(S.mode==="players"?"Ďalší hráč":"Ďalší tím");
-  showPanel("resultPanel");
-}
-function timeUp(){
-  beep();
-  showResult("Čas vypršal!","Body sa nepripisujú. Odovzdajte zariadenie ďalšiemu.");
-}
-$("success").onclick=()=>{
-  if(!running||!card)return;
-  stopTimer();
-  if(S.mode==="players"){
-    $("guesserList").innerHTML="";
-    S.teams.forEach((t,i)=>{
-      if(i===S.turn)return;
-      const b=document.createElement("button");b.textContent=t.name;b.onclick=()=>award(i);
-      $("guesserList").append(b);
-    });
-    showPanel("guesserPanel");
-  }else award(null);
-};
-$("cancelGuess").onclick=()=>{renderPlay();showPanel("playPanel")}; // čas zostáva pozastavený
-function award(guesserIdx){
-  const pts=card.level,performer=S.teams[S.turn];
-  performer.score+=pts;
-  let text;
-  if(guesserIdx===null){
-    text=`${performer.name} získava ${pts} ${bodyWord(pts)}.`;
-  }else{
-    const g=S.teams[guesserIdx];g.score+=pts;
-    text=`${performer.name} aj ${g.name} získavajú po ${pts} ${bodyWord(pts)}.`;
-  }
-  updateBoard();save();
-  showResult("Uhádnuté!",text);
-}
-$("skip").onclick=()=>{
-  if(!card)return;
-  const t=S.teams[S.turn];t.score=Math.max(0,t.score-1);
-  card=drawCard(card.cat,card.level);     // čas sa nemení, beží ďalej
-  updateBoard();save();renderPlay();
-};
-$("nextTurn").onclick=()=>{
-  if(isLastTurn()){endGame();return}
-  S.turn=(S.turn+1)%S.teams.length;
-  if(S.turn===0)S.round++;
-  startTurn();
-};
-
-/* ---------- koniec hry ---------- */
-function endGame(){
-  stopTimer();clearSave();card=null;
-  $("topPanel").classList.add("hidden");
-  const sorted=[...S.teams].sort((a,b)=>b.score-a.score),top=sorted[0].score;
-  const winners=sorted.filter(t=>t.score===top);
-  $("endTitle").textContent=winners.length>1?"Remíza – "+winners.map(w=>w.name).join(", "):"Víťaz: "+winners[0].name;
-  $("ranking").innerHTML="";
-  let pos=0,prev=null;
-  sorted.forEach((t,i)=>{
-    if(t.score!==prev){pos=i+1;prev=t.score}
-    const d=document.createElement("div");d.className="team"+(t.score===top?" active":"");
-    const r=document.createElement("div");r.className="rank";
-    const n=document.createElement("strong");const p=document.createElement("span");p.className="pos";p.textContent=pos+".";n.append(p,document.createTextNode(t.name));
-    const sc=document.createElement("span");sc.className="score";sc.textContent=t.score;
-    r.append(n,sc);d.append(r);$("ranking").append(d);
-  });
-  showPanel("endPanel");
-}
-$("quit").onclick=()=>{if(confirm("Naozaj ukončiť hru a zobraziť výsledky?"))endGame()};
-$("rematch").onclick=()=>{
-  S=newState(S.teams.map(t=>({name:t.name,score:0})),S);
-  begin();
-};
-$("newGame").onclick=()=>{
-  S=null;$("game").classList.add("hidden");$("setup").classList.remove("hidden");
-};
-</script></body></html>
+/* =========================================================
+   Ovládanie obrazoviek a nastavení
+   ========================================================= */
+$("#newGameBtn").onclick=()=>{renderPlayers();show("setup")};
+$("#addPlayerBtn").onclick=()=>{settings.players.push({name:"Hráč "+(settings.players.length+1),emoji:"🦊"});renderPlayers()};
+$("#timerSetting").oninput=e=>{$("#timerLabel").textContent=e.target.value+" s";settings.duration=+e.target.value};
+$("#endMode").onchange=e=>{$("#endValueWrap").style.display=e.target.value==="none"?"none":"grid";settings.endMode=e.target.value};
+$("#endValue").onchange=e=>settings.endValue=Math.max(1,+e.target.value||1);
+$("#skipSetting").onchange=e=>settings.skipPenalty=+e.target.value;
+$("#riskSetting").onchange=e=>settings.risk=e.target.checked;
+$("#soundSetting").onchange=e=>{settings.sound=e.target.checked;syncSettingsUI()};
+$("#vibrateSetting").onchange=e=>settings.vibrate=e.target.checked;
+$("#themeSetting").onchange=e=>{settings.theme=e.target.value;setTheme();save()};
+$("#addWordBtn").onclick=()=>{const w=$("#customWord").value.trim();if(!w)return toast("Najprv napíš slovo.");if(settings.customWords.some(x=>x.word.toLocaleLowerCase("sk")===w.toLocaleLowerCase("sk")))return toast("Toto slovo už v zozname je.");settings.customWords.push({word:w,diff:+$("#customDiff").value});$("#customWord").value="";$("#customWordCount").textContent="Vlastné slová: "+settings.customWords.length;save();toast("Vlastné slovo pridané.")};
+$("#startGameBtn").onclick=beginGame;
+$("#revealBtn").addEventListener("pointerdown",e=>{e.preventDefault();revealForReady()});
+["pointerup","pointerleave","pointercancel"].forEach(ev=>$("#revealBtn").addEventListener(ev,concealReady));
+$("#revealBtn").addEventListener("click",()=>{if(!game.active.item)revealForReady();else startTurn()});
+$("#readyBackBtn").onclick=()=>show("home");
+$("#flipScene").addEventListener("pointerdown",e=>{e.preventDefault();flip(true)});
+["pointerup","pointerleave","pointercancel"].forEach(ev=>$("#flipScene").addEventListener(ev,()=>flip(false)));
+$("#guessedBtn").onclick=()=>finishTurn("guessed");$("#missedBtn").onclick=()=>finishTurn("missed");$("#skipBtn").onclick=()=>finishTurn("skip");
+$("#pauseBtn").onclick=pauseGame;$("#resumeBtn").onclick=resumeGame;$("#quitBtn").onclick=()=>{clearInterval(timerId);game=null;save();show("home");updateContinue()};
+$("#restartBtn").onclick=()=>{game=null;save();renderPlayers();show("setup")};
+$("#themeBtn").onclick=()=>{settings.theme=settings.theme==="dark"?"light":settings.theme==="light"?"auto":"dark";setTheme();save();};
+$("#soundBtn").onclick=()=>{settings.sound=!settings.sound;syncSettingsUI();save();if(settings.sound)beep()};
+$$("[data-go]").forEach(b=>b.onclick=()=>show(b.dataset.go));
+function updateContinue(){$("#continueBtn").style.display=game?"block":"none";}
+$("#continueBtn").onclick=()=>{if(!game)return;prepareTurn()};
+load();setTheme();syncSettingsUI();renderPlayers();updateContinue();
+if(game){$("#continueBtn").style.display="block";}
+/* Voliteľný dátový manifest pre podporované prehliadače. Offline hra beží
+   priamo z tohto HTML; service worker sa pri file:// nedá zaregistrovať. */
+try{const manifest={name:"Aktivity – párty hra",short_name:"Aktivity",start_url:".",display:"standalone",background_color:"#f4f3fb",theme_color:"#7667e8",icons:[]};const link=document.createElement("link");link.rel="manifest";link.href="data:application/manifest+json,"+encodeURIComponent(JSON.stringify(manifest));document.head.append(link)}catch(e){}
+</script>
+</body>
+</html>
