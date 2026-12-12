@@ -246,8 +246,16 @@ input[type=color]{width:42px;height:40px;padding:3px;border:2px solid var(--line
 <script src="aktivity_karticky.js"></script>
 <script>
 "use strict";
-/* 3.1 KARTIČKY: databáza KARTICKY je v súbore aktivity_karticky.js (skupiny podľa bodov 3–7) */
-function cardsOk(){try{return [3,4,5,6,7].some(d=>KARTICKY[d].length>0)}catch(e){return false}}
+/* 3.1 KARTIČKY: súbor aktivity_karticky.js (premenná KARTICKY alebo words) má skupiny podľa bodov 3–7.
+   buildDB() ich načíta do DB a automaticky odstráni duplicity (ignoruje veľkosť písmen):
+   ak je kartička vo viacerých skupinách alebo viackrát v jednej, ostane iba raz, v najťažšej skupine. */
+let DB={3:[],4:[],5:[],6:[],7:[]};
+function buildDB(){
+ try{const src=typeof KARTICKY!=="undefined"?KARTICKY:words,seen=new Set();
+  for(const d of [7,6,5,4,3]){DB[d]=[];for(const c of (src[d]||[])){const t=String(c).trim(),k=t.toLocaleLowerCase("sk");if(t&&!seen.has(k)){seen.add(k);DB[d].push(t)}}}
+ }catch(e){DB={3:[],4:[],5:[],6:[],7:[]}}
+}
+function cardsOk(){buildDB();return [3,4,5,6,7].some(d=>DB[d].length>0)}
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 
 /* 4. STAV A UKLADANIE (localStorage) */
@@ -294,7 +302,7 @@ function renderPlayers(){
 
 /* 7. VÝBER KARTIČKY: náhodná kartička danej obtiažnosti (+ vlastné slová z nastavenia), v hre sa neopakuje */
 function nextWord(d){
- const pool=x=>(KARTICKY[x]||[]).concat(settings.customWords.filter(c=>+c.diff===x).map(c=>c.word));
+ const pool=x=>DB[x].concat(settings.customWords.filter(c=>+c.diff===x).map(c=>c.word));
  if(!pool(d).length){const alt=[3,4,5,6,7].filter(x=>pool(x).length);if(!alt.length)return{word:"(žiadne kartičky)",diff:d};d=pick(alt)}
  const u=used[d]||(used[d]={}),fresh=pool(d).filter(w=>!u[w]);
  if(!fresh.length){used[d]={};return nextWord(d)}
