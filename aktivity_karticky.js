@@ -1,68 +1,259 @@
 /* =====================================================================
    AKTIVITY — KARTIČKY
-   Súbor musí byť v tom istom priečinku ako aktivity_hra.html
-   a volať sa presne: aktivity_karticky.js
+   =====================================================================
+   Súbor musí ležať v tom istom priečinku ako aktivity_hra.html a volať
+   sa presne: aktivity_karticky.js
 
    AKO TO FUNGUJE
-   Každá kartička je jedno slovo alebo slovné spojenie v úvodzovkách.
-   Číslo skupiny je počet bodov (3 = ľahké ... 7 = najťažšie).
-   Hra vyberie kartičku náhodne a v jednej hre sa žiadna neopakuje.
+   • Každá kartička je jedno slovo alebo slovné spojenie v úvodzovkách.
+   • Číslo skupiny = počet bodov: 3 = ľahké ... 7 = najťažšie.
+   • Hra vyberie kartičku náhodne, v jednej hre sa žiadna neopakuje.
 
    AKO PRIDAŤ KARTIČKU
-   Nájdi skupinu s bodmi, ktoré chceš, a na jej koniec (pred znak ])
-   pridaj čiarku a novú kartičku v úvodzovkách:
-
-        ..., "posledná stará kartička", "moja nová kartička"
+   Napíš ju na koniec zoznamu v správnej skupine (pred znak ]).
+   Za predchádzajúcu kartičku patrí čiarka, za poslednú nie:
+        "posledná stará kartička", "moja nová kartička"
 
    PRAVIDLÁ
    • Každá kartička je v úvodzovkách "" a medzi kartičkami je čiarka.
-   • Za poslednou kartičkou v skupine čiarka NEJDE.
    • Skupiny 3 až 7 nemaž a nepridávaj ďalšie.
+   • Duplicity nevadia: hra ich pri štarte odstráni (ostane tá
+     v najťažšej skupine). Tento súbor je už od duplicít vyčistený.
    • Ak sa hra po úprave nespustí, chyba je v čiarke alebo úvodzovke.
    ===================================================================== */
 
-const KARTICKY={
+const KARTICKY = {
 
- /* 3 BODY — ľahké: bežné veci a činnosti */
- 3:[
-  "pes","mačka","stôl","vlak","chlieb","dom","auto","strom","lopta","slnko",
-  "ryba","kvet","kniha","lyžica","topánka","dáždnik","jablko","okno","kreslo","mesiac",
-  "umývať si zuby","piť vodu","spievať pieseň","čítať knihu","česať sa","jesť polievku",
-  "hrať futbal","plávať v mori","kŕmiť vtáky","kopať do lopty","spať","bežať"
+ /* 3 BODY — ĽAHKÉ: bežné predmety a každodenné činnosti. Každý ich pozná a dajú sa hneď ukázať.
+    Počet kartičiek: 154 */
+ 3: [
+  "bublifuk", "kolotoč", "zmrzlinár", "budík", "snehuliak", "akvárium", "zubná kefka",
+  "lietajúci drak", "žonglér", "výťah", "hasičské auto", "narodeninová torta", "stanovanie",
+  "strašiak v poli", "zaváraninový pohár", "plážový volejbal", "kuchárska zástera",
+  "školská tabuľa", "pretekárska dráha", "ranná rozcvička", "umývať okná", "skákať cez švihadlo",
+  "piecť koláč", "kŕmiť kačice", "strieľať na bránku", "stavať snehuliaka", "fúkať sviečky",
+  "jazdiť na kolobežke", "triediť odpad", "hrať na bubon", "papuče", "kuchynská utierka",
+  "zubná pasta", "školská taška", "vreckovka", "kvetináč", "šarkan", "hojdacia sieť",
+  "bicyklová prilba", "termoska", "šijací stroj", "kosačka", "poštová schránka",
+  "kuchynská váha", "svietnik", "záhradná hadica", "detská postieľka", "plážový uterák",
+  "rukavice", "budík na nočnom stolíku", "krájať chlieb", "lúpať zemiaky", "umývať riad",
+  "vešať bielizeň", "zametať podlahu", "vysávať koberec", "polievať kvety", "kosiť trávu",
+  "sadiť strom", "maľovať plot", "hrať šach", "skákať na trampolíne", "sánkovať sa",
+  "korčuľovať sa", "jazdiť na koni", "hrať stolný tenis", "púšťať šarkana",
+  "stavať hrad z piesku", "fúkať bubliny", "hádzať žabky do vody", "krájať zeleninu",
+  "miešať cesto", "šľahať smotanu", "otvárať konzervu", "zatvárať žalúzie", "zalievať čaj",
+  "pražiť vajíčka", "krmiť domáce zviera", "čistiť si topánky", "zaväzovať šnúrky",
+  "hľadať okuliare", "zabaliť darček", "rozbaľovať balík", "fotiť rodinu",
+  "telefonovať kamarátovi", "posielať pohľadnicu", "čítať noviny", "počúvať rádio",
+  "pozerať rozprávku", "hrať spoločenskú hru", "nosiť nákupné tašky", "čakať na autobus",
+  "nastupovať do vlaku", "umývať auto", "tankovať benzín", "parkovať auto", "prezerať mapu",
+  "baliť kufor", "hľadať cestu", "prechádzať cez priechod", "venčiť psa", "česať mačku",
+  "kúpať psa", "kŕmiť sliepky", "zbierať jablká", "trhať čerešne", "hrabať lístie",
+  "odhŕňať sneh", "stavať snehovú pevnosť", "robiť snehových anjelov", "smažiť palacinky",
+  "piecť pizzu", "krájať tortu", "lízať zmrzlinu", "piť cez slamku", "otvárať šampanské",
+  "sfukovať sviečky", "umývať si vlasy", "sušiť si vlasy", "holiť si bradu", "lakovať si nechty",
+  "obúvať si topánky", "skúšať si oblečenie", "žehliť košeľu", "skladať ponožky",
+  "ustlať posteľ", "schovať sa pod deku", "zaspávať pri televízii", "zobudiť sa na budík",
+  "zívať od únavy", "kýchať do vreckovky", "kašľať do lakťa", "smiať sa na vtipe",
+  "plakať od dojatia", "mrkať jedným okom", "krútiť hlavou", "podávať si ruky",
+  "objímať kamaráta", "mávať na rozlúčku", "tlieskať po predstavení", "tancovať na diskotéke",
+  "hrať na gitaru", "fúkať do trúbky", "bubnovať na stole", "spievať v sprche",
+  "dirigovať orchester", "maľovať obraz", "kresliť portrét", "strúhať ceruzku", "lepiť papier",
+  "strihať papier nožnicami", "skladať papierové lietadlo", "písať domácu úlohu",
+  "zdvíhať činku"
  ],
 
- /* 4 BODY — o niečo ťažšie predmety a činnosti */
- 4:[
-  "bicykel","komín","kufor","banán","klobúk","balón","kľúč","zrkadlo","ponožka","hrniec",
-  "lampa","telefón","čln","sveter","hrebeň","kačka","žaba","motýľ","svietnik","kolotoč",
-  "ísť na nákup","piecť koláč","fúkať bubliny","stavať snehuliaka","chytať ryby","vešať bielizeň",
-  "opekať špekáčiky","písať list","zubár vŕta zub","hrať na klavír","zametať dvor","variť guláš"
+ /* 4 BODY — MIERNE ĽAHKÉ: situácie, miesta a známe pojmy (cesta, škola, práca, príroda, oslavy).
+    Počet kartičiek: 159 */
+ 4: [
+  "pokazený automat", "poštový holub", "nočná mora", "blší trh", "stratený kufor",
+  "knižničný preukaz", "záchranné koleso", "tajná skrýša", "pohyblivé schody", "ranná hmla",
+  "búrka na mori", "falošný poplach", "rodinná fotografia", "mestský strážnik",
+  "zabudnuté heslo", "kempingový varič", "prvý sneh", "sklenený strop", "susedova kosačka",
+  "zmeškaný autobus", "pokazený výťah", "preplnená čakáreň", "stratený kľúč",
+  "nečakaná návšteva", "rozbitá váza", "nočný kuriér", "výpredaj v obchode",
+  "zabudnutý narodeninový darček", "hľadanie pokladu", "starý gramofón", "zamknuté dvere",
+  "prázdna nádrž", "núdzový východ", "opustená chata", "zabudnutý dáždnik", "dopravná zápcha",
+  "pokazený semafor", "železničné priecestie", "letisková kontrola", "stratená batožina",
+  "palubný lístok", "cestovný pas", "turistická mapa", "horská lanovka", "záchranná služba",
+  "požiarny poplach", "policajná hliadka", "súdna sieň", "volebná urna", "školský výlet",
+  "triedna fotografia", "rodičovské združenie", "školský zvonček", "záverečná skúška",
+  "vysvedčenie", "stratená učebnica", "ťahák na skúške", "školská jedáleň",
+  "riaditeľská kancelária", "školský maskot", "domáci miláčik", "zvieracia ambulancia",
+  "psí salón", "akváriová rybička", "vtáčie hniezdo", "včelí úľ", "pavúčia sieť", "mravenisko",
+  "ježko v záhrade", "líška v kuríne", "kŕmidlo pre vtáky", "zvieracia stopa", "lesná čistinka",
+  "horský potok", "zamrznuté jazero", "vodopád v lese", "blížiaca sa búrka", "dúha po daždi",
+  "polárna žiara", "zatmenie slnka", "padajúca hviezda", "sopka pred výbuchom", "zemetrasenie",
+  "lavína v horách", "lesný požiar", "povodeň v dedine", "sucho na poli", "zber úrody",
+  "vinobranie", "farmársky trh", "dojenie kravy", "kosenie lúky", "oranie poľa", "traktorista",
+  "kováčska dielňa", "sklárska pec", "hrnčiarsky kruh", "šperkárska dielňa", "hodinár",
+  "kominár", "čalúnnik", "zlatník", "kadernícky salón", "reštauračný kuchár",
+  "cukrárska vitrína", "čašník s táckou", "hotelová recepcia", "izbová služba",
+  "upratovacia služba", "nočný vrátnik", "pouličný muzikant", "cestujúci kúzelník",
+  "bábkové divadlo", "pouličný festival", "karnevalový sprievod", "ohňostroj na námestí",
+  "pouličný predavač", "živá socha", "cirkusový stan", "klaun na chodúľoch",
+  "akrobatické vystúpenie", "žonglovanie s kužeľmi", "tanečná súťaž", "karaoke večer",
+  "súťaž krásy", "svadobná hostina", "rozlúčka so slobodou", "výročie svadby", "rodinná oslava",
+  "prekvapivá párty", "vianočné trhy", "veľkonočná oblievačka", "mikulášska nádielka",
+  "silvestrovský prípitok", "novoročné predsavzatie", "darčeková poukážka", "tajný obdivovateľ",
+  "prvý deň v práci", "pracovný pohovor", "porada vedenia", "nečakaná výpoveď",
+  "pracovná prestávka", "meškajúci kolega", "šéfova kancelária", "služobná cesta",
+  "pracovná uniforma", "výplatná páska", "pokazená tlačiareň", "vybitý mobil", "slabý signál",
+  "zabudnutá nabíjačka", "nesprávne telefónne číslo", "plná pamäť telefónu", "počítačový vírus",
+  "stratené internetové pripojenie", "videohovor s rodinou", "nevyžiadaná pošta",
+  "internetový obchod", "online rezervácia"
  ],
 
- /* 5 BODOV — povolania, stroje a malé situácie */
- 5:[
-  "vysávač","mikrofón","maják","kaktus","zmrzlinár","lietadlo","kuchár","hasič","traktor","žirafa",
-  "pavúk","trampolína","korytnačka","stan","gitara","fotoaparát","vlajka","mlyn","lekár","upratovač",
-  "stratiť kľúče","zaspať na prednáške","uviaznuť vo výťahu","maľovať izbu","skákať cez kaluže",
-  "tancovať v daždi","vytiahnuť zub","sfúknuť sviečky na torte","stihnúť vlak na poslednú chvíľu",
-  "jazdiť na koni","lyžovať po svahu","fotiť selfie"
+ /* 5 BODY — STREDNÉ: obrazné pomenovania, záhady, príbehy, príroda a technika; chce to fantáziu.
+    Počet kartičiek: 170 */
+ 5: [
+  "čierna skrinka", "kolotoč výhovoriek", "časová kapsula", "labutie jazero", "reťazová reakcia",
+  "zlatá stredná cesta", "mŕtvy bod", "papierový tiger", "slepá ulička", "improvizované divadlo",
+  "zberateľská vášeň", "zrkadlový labyrint", "tichá domácnosť", "prevratný vynález",
+  "posledná kvapka", "múzeum voskových figurín", "nečakané dedičstvo", "šepkanda",
+  "polnočný expres", "tanečný maratón", "kríza stredného veku", "rodinné tajomstvo",
+  "stratený čas", "horúca novinka", "zlatá horúčka", "domino efekt", "bludný kruh",
+  "ranný vtáčik", "zakázané ovocie", "detektor lži", "úniková miestnosť", "neviditeľný atrament",
+  "časová slučka", "tajný agent", "falošná identita", "podvodný telefonát", "svedok nehody",
+  "policajný portrét", "miesto činu", "forenzný technik", "odtlačky prstov", "tajný vchod",
+  "šifrovaná správa", "zašifrovaný dokument", "skrytá kamera", "bezpečnostný systém",
+  "bankový trezor", "krádež identity", "únik informácií", "podozrivý balík", "výsluch svedka",
+  "súdny proces", "falošné alibi", "stratený rukopis", "zakázaná kniha", "archeologický nález",
+  "staroveká civilizácia", "podzemné mesto", "zabudnutý chrám", "múzejný exponát",
+  "historická rekonštrukcia", "stredoveký rytier", "kráľovská koruna", "trónna sála",
+  "rytiersky turnaj", "hradná hladomorňa", "tajná chodba", "strašidelný zámok",
+  "prekliaty predmet", "krištáľová guľa", "čarovný prsteň", "lietajúci koberec", "zaklínadlo",
+  "elixír nesmrteľnosti", "magický portál", "neviditeľný plášť", "premena na zviera",
+  "drak strážiaci poklad", "morská panna", "obrovská chobotnica", "stratená expedícia",
+  "opustený ostrov", "pirátska loď", "zakopaný poklad", "maják počas búrky", "stroskotanie lode",
+  "ponorka na dne mora", "potápačský výstroj", "korálový útes", "hlbokomorský prieskum",
+  "vesmírna stanica", "mesačná krajina", "pristátie na Marse", "astronaut v beztiaži",
+  "zatmenie mesiaca", "meteorický roj", "čierna diera", "mimozemská civilizácia",
+  "neznámy signál z vesmíru", "robotický vysávač", "umelá inteligencia", "samojazdiace auto",
+  "virtuálna realita", "holografická projekcia", "3D tlačiareň", "digitálna stopa",
+  "rozpoznávanie tváre", "hlasový asistent", "elektronický podpis", "solárna elektráreň",
+  "veterná turbína", "jadrová elektráreň", "geotermálny prameň", "recyklačná linka",
+  "čistička odpadových vôd", "ekologická katastrofa", "ohrozený živočíšny druh",
+  "prírodná rezervácia", "záchrana dažďového pralesa", "klimatická zmena", "topiaci sa ľadovec",
+  "invázny druh", "prírodná samoregulácia", "genetický výskum", "laboratórny experiment",
+  "mikroskopický organizmus", "skúmavka s krvou", "vedecký objav", "chemická reakcia",
+  "magnetické pole", "gravitačná sila", "elektrický výboj", "optický klam", "zvuková vlna",
+  "liek na predpis", "transplantácia orgánu", "umelé oplodnenie", "lekárska diagnóza",
+  "chirurgická operácia", "rehabilitačné cvičenie", "záchvat štikútky", "porucha spánku",
+  "pamäťová strata", "placebo efekt", "alergická reakcia", "krvný tlak", "darovanie krvi",
+  "lekárska pohotovosť", "psychologický test", "hypnóza", "fóbia z výšok", "záchvat paniky",
+  "snový denník", "svedomie", "žiarlivosť", "nostalgia", "tréma pred vystúpením",
+  "generačný konflikt", "stádový efekt", "Midasov dotyk", "vlčí hlad", "horúca kaša",
+  "ľadový pokoj", "medvedia služba", "čierna ovca rodiny", "hodiť flintu do žita",
+  "mať hlavu v oblakoch", "kúpiť mačku vo vreci", "ťahať za kratší koniec",
+  "strčiť hlavu do piesku"
  ],
 
- /* 6 BODOV — zložité veci a dobrodružstvá */
- 6:[
-  "parník","detektor","skafander","akvárium","žonglér","kaskadér","ventilátor","kalendár","sopka","meteorológ",
-  "chobotnica","plachetnica","výťah","mikroskop","kozmonaut","maliar","pirát","cirkus","vodopád","dirigent",
-  "bojovať s drakom","hľadať poklad","vyšetrovať vraždu","lietať balónom","zachrániť mačku zo stromu",
-  "stavať domček z karát","natáčať film","skúška z jazdy","dirigovať orchester","prvé rande",
-  "hasiť požiar","pristáť na Mesiaci"
+ /* 6 BODY — ŤAŽKÉ: metafory, veda, vesmír, technológie a abstraktné pojmy.
+    Počet kartičiek: 194 */
+ 6: [
+  "Pyrrhovo víťazstvo", "Pandorina skrinka", "labyrint paragrafov", "púštny prelud",
+  "tichý spoločník", "kameň úrazu", "Sizyfovská práca", "efekt motýlích krídel",
+  "začarovaný kruh", "slon v porceláne", "akustická ozvena", "morálna dilema",
+  "stratená generácia", "zdanlivý pokoj", "časový paradox", "domček z karát",
+  "neviditeľná ruka trhu", "bumerangový efekt", "daň za úspech", "snehová guľa problémov",
+  "dvojsečná zbraň", "falošná skromnosť", "začarovaný les", "kráľovstvo bez kráľa",
+  "tienistá stránka úspechu", "posledný mohykán", "labyrint myšlienok", "pohár trpezlivosti",
+  "spálené mosty", "tichá revolúcia", "Bermudský trojuholník", "Lochnesská príšera",
+  "Stonehenge", "stratená Atlantída", "záhadné kruhy v obilí", "nevyriešená záhada",
+  "paralelný vesmír", "alternatívna realita", "cestovanie v čase", "motýlí efekt",
+  "kvantová fyzika", "teória relativity", "Schrödingerova mačka", "kvantové prepojenie",
+  "nekonečno", "temná hmota", "veľký tresk", "expanzia vesmíru", "gravitačná šošovka",
+  "supernova", "pulzujúca hviezda", "medzihviezdny prach", "vesmírny teleskop", "kozmický odpad",
+  "terraformácia Marsu", "kolonizácia vesmíru", "kryogénny spánok", "teleportácia", "telekinéza",
+  "telepatia", "premena hmoty", "nesmrteľnosť", "klonovanie človeka", "genetická mutácia",
+  "evolučná adaptácia", "prirodzený výber", "vyhynutý druh", "fosilizácia", "praveký človek",
+  "neandertálec", "mamutia kostra", "doba ľadová", "kontinentálny drift", "tektonické platne",
+  "podmorská sopka", "gejzír", "krasová jaskyňa", "stalaktit a stalagmit", "podzemná rieka",
+  "ľadová jaskyňa", "sopečný popol", "polárny vír", "tornádo", "supercela", "monzúnové obdobie",
+  "skleníkový efekt", "ozónová diera", "kyslý dážď", "dezertifikácia", "ekologická stopa",
+  "uhlíková neutralita", "potravinový reťazec", "symbiotický vzťah", "parazitický organizmus",
+  "bioluminiscencia", "kamufláž zvierat", "mimikry", "migrácia motýľov",
+  "orientácia podľa hviezd", "echolokácia netopierov", "jazyk delfínov",
+  "inteligencia chobotníc", "kolónia mravcov", "včelí tanec", "spoločenská hierarchia",
+  "púštna oáza", "mangrovový les", "korálové bielenie", "hlbokomorská priekopa",
+  "hydrotermálny prieduch", "podmorský vulkán", "ľadovec v pohybe", "lavínová predpoveď",
+  "záchranná výprava", "extrémna expedícia", "prežitie v divočine", "orientačný beh",
+  "polárna expedícia", "výstup na osemtisícovku", "zostup do jaskyne", "prechod cez púšť",
+  "plavba okolo sveta", "sólová plavba", "potopený vrak", "čierna skrinka lietadla",
+  "letecký simulátor", "núdzové pristátie", "autopilot", "letecký dispečer", "sonický tresk",
+  "nadzvukové lietadlo", "lietadlová loď", "ponorkový sonar", "satelitná navigácia",
+  "vesmírny výťah", "kvantový počítač", "neurónová sieť", "strojové učenie",
+  "digitálna singularita", "kybernetická bezpečnosť", "šifrovací algoritmus", "blockchain",
+  "kryptomena", "digitálna mena", "deepfake video", "rozšírená realita", "metaverzum",
+  "autonómny robot", "bionická protéza", "kybernetický implantát", "exoskelet",
+  "neurotechnológia", "mapovanie mozgu", "umelá synapsia", "kmeňové bunky",
+  "regeneratívna medicína", "imunitná odpoveď", "autoimunitné ochorenie", "epigenetika",
+  "mikrobióm", "génová terapia", "epidémia", "pandemická karanténa",
+  "epidemiologické trasovanie", "placebo kontrola", "klinická štúdia", "etická dilema",
+  "morálny paradox", "falošná spomienka", "kolektívne vedomie", "podvedomá motivácia",
+  "filozofický paradox", "slobodná vôľa", "determinizmus", "utopická spoločnosť",
+  "dystopická budúcnosť", "totalitný režim", "občianska neposlušnosť", "diplomatický konflikt",
+  "mierová dohoda", "geopolitická rovnováha", "ekonomická recesia", "hyperinflácia",
+  "burzový krach", "monopol na trhu", "čierny trh", "daňový raj", "pyramídová hra",
+  "investičná bublina", "konflikt záujmov", "tajná diplomacia", "historický prevrat",
+  "archeologická anomália", "záhadný artefakt"
  ],
 
- /* 7 BODOV — najťažšie: abstraktné pojmy a city */
- 7:[
-  "kompas","planetárium","harmonogram","labyrint","archeológ","gravitácia","nostalgia","inflácia","diplomat","horoskop",
-  "tornádo","filozof","pochybnosť","revolúcia","predsudok","spomienka","mierenie","tajomstvo","kamufláž","kompromis",
-  "zlomené srdce","byť v siedmom nebi","vzdušné zámky","hrať na city","vrátiť čas","hádať sa pre maličkosť",
-  "novoročné predsavzatie","tajná schôdzka","zablúdiť v cudzom meste","mať dobrý deň","byť v časovej tiesni",
-  "zahrať si na schovávačku s duchmi"
+ /* 7 BODY — VEĽMI ŤAŽKÉ: filozofia, matematika, teórie a odborné výrazy; pre skúsených hráčov.
+    Počet kartičiek: 199 */
+ 7: [
+  "Achillova päta", "Damoklov meč", "kafkovská atmosféra", "kognitívna disonancia",
+  "šiesty zmysel", "déjà vu", "Sisifovský osud", "Ockhamova britva", "paradox voľby",
+  "tantalovské muky", "šalamúnske riešenie", "červená niť príbehu", "kolektívne podvedomie",
+  "reťazec náhod", "metafora života", "biela vrana", "sladké ničnerobenie", "nekonečný regres",
+  "trójsky kôň", "labutia pieseň", "alchýmia úspechu", "irónia osudu", "relativita času",
+  "efekt placebo", "morálny relativizmus", "existenciálna kríza", "paradox tolerancie",
+  "stratená identita", "bludisko vlastnej mysle", "nevyhnutnosť zmeny", "teória strún",
+  "multiverzum", "holografický princíp", "kvantová superpozícia",
+  "Heisenbergov princíp neurčitosti", "červia diera", "časopriestorové zakrivenie",
+  "singularita čiernej diery", "Hawkingovo žiarenie", "kozmická inflácia",
+  "tepelná smrť vesmíru", "antihmota", "temná energia", "kozmické mikrovlnné pozadie",
+  "gravitačné vlny", "kvantová teleportácia", "teória všetkého", "paradox dvojčiat",
+  "Fermiho paradox", "Olbersov paradox", "Boltzmannov mozog", "Démokritov atomizmus",
+  "Platónova jaskyňa", "Descartovo cogito", "Kantov kategorický imperatív",
+  "Nietzscheho večný návrat", "Sokratova metóda", "Gödelova veta o neúplnosti", "Turingov test",
+  "Čínska izba", "problém vedomia", "ťažký problém vedomia", "filozofický zombie",
+  "simulačná hypotéza", "antropický princíp", "deterministický vesmír", "emergentné vlastnosti",
+  "ontologický argument", "epistemologický skepticizmus", "existencialistická úzkosť",
+  "paradox lode Theseus", "väzňova dilema", "problém električky", "paradox holiča",
+  "Russellov paradox", "Zénónov paradox", "Monty Hallov problém", "nekonečný hotel",
+  "Poincarého domnienka", "Riemannova hypotéza", "Fermatova posledná veta",
+  "Goldbachova domnienka", "Gödelovo číslo", "Mandelbrotova množina", "fraktálna geometria",
+  "topológia", "neeuklidovská geometria", "Hilbertov priestor", "Eulerova identita",
+  "komplexné čísla", "chaotický systém", "deterministický chaos", "Lorenzov atraktor",
+  "teória katastrof", "celulárny automat", "Game of Life", "samoorganizácia", "synergetika",
+  "teória komplexity", "nelineárna dynamika", "fraktálna dimenzia", "entropia informácie",
+  "Shannonova entropia", "kompresia bez straty", "kvantová kryptografia",
+  "postkvantová kryptografia", "homomorfné šifrovanie", "nulová znalosť",
+  "distribuovaná účtovná kniha", "konsenzuálny algoritmus", "Byzantský problém generálov",
+  "teória hier", "evolučná stratégia", "Nashova rovnováha", "mechanizmus aukcie",
+  "trhová asymetria informácií", "morálny hazard", "negatívna externalita", "paradox úspor",
+  "stagflácia", "menová politika", "kvantitatívne uvoľňovanie", "suverénny dlh",
+  "fiškálna dominancia", "systémové riziko", "derivátový finančný nástroj", "hedžový fond",
+  "arbitráž", "likviditná pasca", "trhová kapitalizácia", "kreatívna deštrukcia",
+  "demografická tranzícia", "malthuziánska pasca", "civilizačný kolaps", "kultúrna difúzia",
+  "kolektívna pamäť", "archetyp kolektívneho nevedomia", "kultúrny relativizmus",
+  "sociálna stratifikácia", "symbolický kapitál", "kognitívne skreslenie",
+  "Dunningov-Krugerov efekt", "konfirmačné skreslenie", "efekt falošného konsenzu",
+  "Stockholmský syndróm", "naučená bezmocnosť", "disociatívna amnézia", "kognitívna flexibilita",
+  "neuroplasticita", "zrkadlové neuróny", "synestézia", "prosopagnózia", "afantázia",
+  "savantov syndróm", "placebo analgézia", "neuroendokrinná regulácia", "homeostáza",
+  "alostatická záťaž", "mitochondriálna dedičnosť", "telomérové starnutie", "apoptóza",
+  "epigenetické hodiny", "nesprávne skladanie proteínov", "priónové ochorenie",
+  "horizontálny prenos génov", "endosymbiotická teória", "kambrická explózia",
+  "konvergentná evolúcia", "genetický drift", "zakladateľský efekt", "hybridná sterilita",
+  "symbiogenéza", "antropocén", "holocénne vymieranie", "paleoklimatológia",
+  "oceánska acidifikácia", "termohalinná cirkulácia", "permafrost", "metánové klatráty",
+  "geomagnetická inverzia", "slnečný vietor", "magnetosféra", "Van Allenove pásy",
+  "reliktové žiarenie", "astrobiológia", "panspermia", "Drakeova rovnica", "Dysonova sféra",
+  "Kardašovova škála", "von Neumannova sonda", "technologická singularita", "superinteligencia",
+  "problém zarovnania umelej inteligencie", "morálny status umelej inteligencie",
+  "transhumanizmus", "posthumanizmus", "kryonika", "upload vedomia", "digitálna nesmrteľnosť"
  ]
 };
