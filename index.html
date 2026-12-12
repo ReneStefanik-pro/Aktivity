@@ -237,12 +237,9 @@ input[type=color]{width:42px;height:40px;padding:3px;border:2px solid var(--line
 <script src="aktivity_karticky.js"></script>
 <script>
 "use strict";
-/* 3.1 SKLADANIE SLOV z kartičiek (ADJ, NOUNS, PHRASES sú v aktivity_karticky.js) */
-function cardsOk(){try{return ADJ.length>0&&[3,4,5,6,7].every(d=>NOUNS[d].length>0&&Array.isArray(PHRASES[d]))}catch(e){return false}}
-/* agree(): ohne prídavné meno podľa rodu (ý→á/é, i→a/e) */
-function agree(a,g){if(g==="m")return a;const l=a.slice(-1),s=a.slice(0,-1);if(l==="ý")return s+(g==="f"?"á":"é");if(l==="i")return s+(g==="f"?"a":"e");return a}
+/* 3.1 KARTIČKY: databáza KARTICKY je v súbore aktivity_karticky.js (skupiny podľa bodov 3–7) */
+function cardsOk(){try{return [3,4,5,6,7].some(d=>KARTICKY[d].length>0)}catch(e){return false}}
 const pick=a=>a[Math.floor(Math.random()*a.length)];
-function randomCombo(d){const [n,g]=pick(NOUNS[d]).split(" ");return agree(pick(ADJ),g)+" "+n}
 
 /* 4. STAV A UKLADANIE (localStorage) */
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -286,11 +283,13 @@ function renderPlayers(){
   h.append(r)})
 }
 
-/* 7. VÝBER SLOVA: náhodné, v hre sa neopakuje */
+/* 7. VÝBER KARTIČKY: náhodná kartička danej obtiažnosti (+ vlastné slová z nastavenia), v hre sa neopakuje */
 function nextWord(d){
- const u=used[d]||(used[d]={}),base=PHRASES[d].concat(NOUNS[d].map(s=>s.split(" ")[0])),custom=settings.customWords.filter(x=>+x.diff===d).map(x=>x.word);
- for(let t=0;t<120;t++){const r=Math.random(),w=(r<.2&&custom.length)?pick(custom):(r<.5?pick(base):randomCombo(d));if(!u[w]){u[w]=1;return{word:w,diff:d}}}
- used[d]={};return{word:randomCombo(d),diff:d}
+ const pool=x=>(KARTICKY[x]||[]).concat(settings.customWords.filter(c=>+c.diff===x).map(c=>c.word));
+ if(!pool(d).length){const alt=[3,4,5,6,7].filter(x=>pool(x).length);if(!alt.length)return{word:"(žiadne kartičky)",diff:d};d=pick(alt)}
+ const u=used[d]||(used[d]={}),fresh=pool(d).filter(w=>!u[w]);
+ if(!fresh.length){used[d]={};return nextWord(d)}
+ const w=pick(fresh);u[w]=1;return{word:w,diff:d}
 }
 
 /* 8. LIŠTA SKÓRE: farba tímu, štítok NA RADE, 👑 pre lídra, poskok pri zmene bodov */
@@ -415,6 +414,7 @@ window.addEventListener("resize",()=>{if($("#canvasWrap").classList.contains("sh
 load();setTheme();syncUI();renderPlayers();updateContinue();
 if(!cardsOk()){$("#newGameBtn").disabled=true;$("#continueBtn").style.display="none";const w=document.createElement("div");w.className="rule-note";w.textContent="⚠️ Kartičky sa nenačítali. Skontroluj, že súbor aktivity_karticky.js je v rovnakom priečinku ako táto hra a nemá chybu (chýbajúca čiarka alebo úvodzovka).";$(".hero").append(w)}
 </script>
+<!-- Počítadlo návštev GoatCounter -->
 <script data-goatcounter="https://renestefanik.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
 </body>
