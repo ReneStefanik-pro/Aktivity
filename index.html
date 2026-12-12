@@ -93,6 +93,13 @@ input[type=range]{accent-color:var(--accent2);width:100%}
 .banner.draw{background:linear-gradient(135deg,var(--draw),var(--yellow));color:#fff;border:0}
 .banner.describe{background:linear-gradient(135deg,var(--describe),var(--accent));color:#fff;border:0}
 .banner.mime{background:linear-gradient(135deg,var(--mime),var(--accent2));color:#fff;border:0}
+.catpick{grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px;margin:12px 0}
+.catbtn{padding:12px 4px;border-radius:18px;border:2px solid var(--line);background:var(--solid);color:var(--text);font-weight:800;font-size:13px;opacity:.65}
+.catbtn.sel{opacity:1;color:#fff;border-color:transparent;box-shadow:0 8px 18px rgba(0,0,0,.15)}
+.catbtn.draw.sel{background:linear-gradient(135deg,var(--draw),var(--yellow))}
+.catbtn.describe.sel{background:linear-gradient(135deg,var(--describe),var(--accent))}
+.catbtn.mime.sel{background:linear-gradient(135deg,var(--mime),var(--accent2))}
+.catbtn:disabled{cursor:default}
 .rule-note{padding:12px 14px;border-radius:14px;background:rgba(255,194,51,.22);font-size:13px;line-height:1.45;margin:12px 0}
 /* kartička so slovom: podržaním sa otočí a ukáže slovo */
 .flip{perspective:1000px;min-height:170px;touch-action:pan-y;-webkit-user-select:none;user-select:none}
@@ -167,7 +174,8 @@ input[type=color]{width:42px;height:40px;padding:3px;border:2px solid var(--line
   <div class="field" id="endValueWrap" style="display:none"><label for="endValue">Hodnota</label><input id="endValue" type="number" min="1" value="30"></div>
  </div>
  <div class="card"><h2>Možnosti ⚙️</h2>
-  <div class="row"><div><strong>Riziko pred slovom</strong><div class="tiny muted">Pred odkrytím zvolíš obtiažnosť.</div></div><label class="switch"><input type="checkbox" id="riskSetting"><span class="slider"></span></label></div><div class="divider"></div>
+  <div class="row"><div><strong>1) Hráč si volí činnosť</strong><div class="tiny muted">Pred ťahom si vyberie kreslenie, opis alebo pantomímu (z označených kategórií). Inak sa vylosuje.</div></div><label class="switch"><input type="checkbox" id="chooseCatSetting"><span class="slider"></span></label></div><div class="divider"></div>
+  <div class="row"><div><strong>2) Hráč si volí body</strong><div class="tiny muted">Pred odkrytím slova si vyberie obtiažnosť (3–7 bodov). Inak sa vylosuje.</div></div><label class="switch"><input type="checkbox" id="chooseDiffSetting"><span class="slider"></span></label></div><div class="divider"></div>
   <div class="row"><strong>Zvukové efekty</strong><label class="switch"><input type="checkbox" id="soundSetting"><span class="slider"></span></label></div><div class="divider"></div>
   <div class="row"><strong>Vibrácie</strong><label class="switch"><input type="checkbox" id="vibrateSetting"><span class="slider"></span></label></div><div class="divider"></div>
   <h3>Vlastné slová</h3>
@@ -187,8 +195,9 @@ input[type=color]{width:42px;height:40px;padding:3px;border:2px solid var(--line
   <div class="avatar" id="readyAvatar" style="width:66px;height:66px;font-size:34px;margin:0 auto 10px">🦊</div>
   <h2 id="readyPlayer"></h2>
   <div class="wheel" id="wheel"><span>🎲</span></div>
+  <div class="catpick" id="catPick" style="display:none"></div>
   <div id="chosenCategory" class="banner"></div><div class="rule-note" id="ruleNote"></div>
-  <div id="riskArea" style="display:none"><div class="field"><label for="riskDiff">Zvoľ obtiažnosť pred odkrytím</label><select id="riskDiff"></select></div></div>
+  <div id="riskArea" style="display:none"><div class="field"><label for="riskDiff">Za koľko bodov chceš hrať?</label><select id="riskDiff"></select></div></div>
   <div class="peek" id="peekBox">🔒 Slovo je skryté</div>
   <button class="btn secondary" id="revealBtn">👁 Podržať a pozrieť slovo</button>
   <button class="btn" id="startTurnBtn" style="margin-top:10px">▶ Štart ťahu</button>
@@ -244,11 +253,11 @@ const pick=a=>a[Math.floor(Math.random()*a.length)];
 /* 4. STAV A UKLADANIE (localStorage) */
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const STORE="aktivity_hra_v1",PCOL=["#8b5cf6","#ff5fa2","#16b981","#ff9f1c","#2ec4f1","#ef476f","#c056f5","#ffc233"];
-const defaults={players:[{name:"Tím Líšky",emoji:"🦊"},{name:"Tím Tigre",emoji:"🐯"}],categories:["draw","describe","mime"],diffs:[3,4,5,6,7],duration:60,skipPenalty:0,endMode:"none",endValue:30,risk:false,sound:true,vibrate:true,theme:"auto",customWords:[]};
+const defaults={players:[{name:"Tím Líšky",emoji:"🦊"},{name:"Tím Tigre",emoji:"🐯"}],categories:["draw","describe","mime"],diffs:[3,4,5,6,7],duration:60,skipPenalty:0,endMode:"none",endValue:30,chooseCat:false,chooseDiff:false,sound:true,vibrate:true,theme:"auto",customWords:[]};
 let settings=JSON.parse(JSON.stringify(defaults)),game=null,used={},timerId=null,remaining=60,endAt=0,lastScores=[],wake=null;
 const CAT={draw:{label:"Kreslenie",emoji:"🎨",rule:"Kresli bez písmen, číslic a hovorenia. Ostatní hádajú."},describe:{label:"Opis",emoji:"🗣️",rule:"Nesmieš vysloviť hľadané slovo ani jeho odvodeniny."},mime:{label:"Pantomíma",emoji:"🎭",rule:"Nesmieš hovoriť ani vydávať zvuky. Predveď slovo pohybom."}};
 function save(){try{localStorage.setItem(STORE,JSON.stringify({settings,game,used}))}catch(e){}}
-function load(){try{const x=JSON.parse(localStorage.getItem(STORE)||"null");if(x){settings={...defaults,...x.settings};game=x.game||null;used=x.used||{}}}catch(e){}}
+function load(){try{const x=JSON.parse(localStorage.getItem(STORE)||"null");if(x){settings={...defaults,...x.settings};if(x.settings&&x.settings.risk!==undefined&&x.settings.chooseDiff===undefined)settings.chooseDiff=!!x.settings.risk;game=x.game||null;used=x.used||{}}}catch(e){}}
 
 /* 5. POMOCNÉ FUNKCIE */
 function show(id){$$(".screen").forEach(s=>s.classList.toggle("active",s.id===id));window.scrollTo(0,0)}
@@ -267,7 +276,7 @@ function syncUI(){
  $("#timerSetting").value=settings.duration;$("#timerLabel").textContent=settings.duration+" s";
  $("#skipSetting").value=settings.skipPenalty;$("#endMode").value=settings.endMode;$("#endValue").value=settings.endValue;
  $("#endValueWrap").style.display=settings.endMode==="none"?"none":"grid";
- $("#riskSetting").checked=settings.risk;$("#soundSetting").checked=settings.sound;$("#vibrateSetting").checked=settings.vibrate;
+ $("#chooseCatSetting").checked=settings.chooseCat;$("#chooseDiffSetting").checked=settings.chooseDiff;$("#soundSetting").checked=settings.sound;$("#vibrateSetting").checked=settings.vibrate;
  $$(".cat-check").forEach(x=>x.checked=settings.categories.includes(x.value));
  $("#diffPills").innerHTML=[3,4,5,6,7].map(d=>`<label class="pill"><input type="checkbox" class="diff-check" value="${d}" ${settings.diffs.includes(d)?"checked":""}>${d}</label>`).join("");
  $("#customWordCount").textContent="Vlastné slová: "+settings.customWords.length;$("#soundBtn").textContent=settings.sound?"🔊":"🔇";
@@ -316,12 +325,17 @@ function prepareTurn(){
  $("#readyAvatar").textContent=p.emoji;$("#readyPlayer").textContent=p.name;$("#readyTitle").textContent="Pripravený "+p.name+"?";$("#readySubtitle").textContent="Odovzdaj zariadenie hráčovi "+p.name+".";
  const w=$("#wheel");w.style.animation="none";void w.offsetWidth;w.style.animation="";
  $("#chosenCategory").textContent=info.emoji+" "+info.label;$("#chosenCategory").className="banner "+cat;$("#ruleNote").textContent=info.rule;
- $("#riskArea").style.display=settings.risk?"block":"none";
+ $("#riskArea").style.display=settings.chooseDiff?"block":"none";$("#wheel").style.display=settings.chooseCat?"none":"";renderCatPick();
  $("#riskDiff").innerHTML=[...settings.diffs].sort((a,b)=>a-b).map(d=>`<option value="${d}">${d} bodov</option>`).join("");$("#riskDiff").disabled=false;
  hidePeek();renderScoreBar();save();show("ready");buzz(18);
 }
-function ensureItem(){const a=game.active;if(a.item)return;a.item=nextWord(settings.risk?+$("#riskDiff").value:pick(settings.diffs));a.points=a.item.diff;save()}
-function showPeek(){ensureItem();$("#riskDiff").disabled=true;const p=$("#peekBox");p.textContent=game.active.item.word+" · "+game.active.points+" b";p.classList.add("open")}
+/* výber činnosti: hráč môže kategóriu zmeniť, kým nevidel slovo */
+function setCat(c){game.active.category=c;const i=CAT[c];$("#chosenCategory").textContent=i.emoji+" "+i.label;$("#chosenCategory").className="banner "+c;$("#ruleNote").textContent=i.rule;renderCatPick();save()}
+function renderCatPick(){const h=$("#catPick");h.style.display=settings.chooseCat?"grid":"none";if(!settings.chooseCat)return;
+ h.innerHTML=settings.categories.map(c=>`<button class="catbtn ${c}${c===game.active.category?" sel":""}" data-c="${c}"${game.active.item?" disabled":""}>${CAT[c].emoji}<br>${CAT[c].label}</button>`).join("");
+ h.querySelectorAll("button").forEach(b=>b.onclick=()=>setCat(b.dataset.c))}
+function ensureItem(){const a=game.active;if(a.item)return;a.item=nextWord(settings.chooseDiff?+$("#riskDiff").value:pick(settings.diffs));a.points=a.item.diff;save()}
+function showPeek(){ensureItem();renderCatPick();$("#riskDiff").disabled=true;const p=$("#peekBox");p.textContent=game.active.item.word+" · "+game.active.points+" b";p.classList.add("open")}
 function hidePeek(){const p=$("#peekBox");p.classList.remove("open");p.textContent="🔒 Slovo je skryté"}
 function startTurn(){
  ensureItem();hidePeek();const a=game.active,info=CAT[a.category];
@@ -383,7 +397,8 @@ $("#timerSetting").oninput=e=>{$("#timerLabel").textContent=e.target.value+" s";
 $("#endMode").onchange=e=>{$("#endValueWrap").style.display=e.target.value==="none"?"none":"grid";settings.endMode=e.target.value;save()};
 $("#endValue").onchange=e=>{settings.endValue=Math.max(1,+e.target.value||1);save()};
 $("#skipSetting").onchange=e=>{settings.skipPenalty=+e.target.value;save()};
-$("#riskSetting").onchange=e=>{settings.risk=e.target.checked;save()};
+$("#chooseCatSetting").onchange=e=>{settings.chooseCat=e.target.checked;save()};
+$("#chooseDiffSetting").onchange=e=>{settings.chooseDiff=e.target.checked;save()};
 $("#soundSetting").onchange=e=>{settings.sound=e.target.checked;syncUI();save()};
 $("#vibrateSetting").onchange=e=>{settings.vibrate=e.target.checked;save()};
 $("#themeSetting").onchange=e=>{settings.theme=e.target.value;setTheme();save()};
