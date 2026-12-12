@@ -8,7 +8,7 @@ Rýchla a moderná webová verzia obľúbenej spoločenskej párty hry, ktorú m
 
 <br>
 
-### 👉 [▶ SPUSTIŤ HRU](https://github.io) 👈
+### 👉 [▶ SPUSTIŤ HRU]([https://github.io](https://renestefanik-pro.github.io/Aktivity/)) 👈
 
 </div>
 
