@@ -8,14 +8,7 @@ Rýchla a moderná webová verzia obľúbenej spoločenskej párty hry, ktorú m
 
 <br>
 
-[![Spustiť hru](https://shields.io▶_SPUSTIŤ_HRU-2a2150?style=for-the-badge&logoColor=white)](https://github.io)
-
-<br>
-
-![HTML5](https://shields.io)
-![CSS3](https://shields.io)
-![JavaScript](https://shields.io)
-![Offline Ready](https://shields.io)
+### 👉 [▶ SPUSTIŤ HRU](https://github.io) 👈
 
 </div>
 
