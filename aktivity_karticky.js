@@ -1,28 +1,33 @@
 /* =====================================================================
-   AKTIVITY — KARTIČKY
+   AKTIVITY — KARTIČKY (SK + EN)
    =====================================================================
    Súbor musí ležať v tom istom priečinku ako aktivity_hra.html a volať
    sa presne: aktivity_karticky.js
 
    AKO TO FUNGUJE
+   • Kartičky sú rozdelené podľa jazyka: sk = slovenské, en = anglické.
+     Hra použije tie, ktoré zodpovedajú zvolenému jazyku.
    • Každá kartička je jedno slovo alebo slovné spojenie v úvodzovkách.
    • Číslo skupiny = počet bodov: 3 = ľahké ... 7 = najťažšie.
    • Hra vyberie kartičku náhodne, v jednej hre sa žiadna neopakuje.
 
    AKO PRIDAŤ KARTIČKU
-   Napíš ju na koniec zoznamu v správnej skupine (pred znak ]).
-   Za predchádzajúcu kartičku patrí čiarka, za poslednú nie:
+   Napíš ju na koniec zoznamu v správnom jazyku a správnej skupine
+   (pred znak ]). Za predchádzajúcu kartičku patrí čiarka, za poslednú nie:
         "posledná stará kartička", "moja nová kartička"
 
    PRAVIDLÁ
    • Každá kartička je v úvodzovkách "" a medzi kartičkami je čiarka.
-   • Skupiny 3 až 7 nemaž a nepridávaj ďalšie.
+   • V každom jazyku nemaž skupiny 3 až 7 a nepridávaj ďalšie.
    • Duplicity nevadia: hra ich pri štarte odstráni (ostane tá
-     v najťažšej skupine). Tento súbor je už od duplicít vyčistený.
+     v najťažšej skupine). Slovenské kartičky sú už od duplicít vyčistené.
    • Ak sa hra po úprave nespustí, chyba je v čiarke alebo úvodzovke.
    ===================================================================== */
 
 const KARTICKY = {
+
+/* ===================== SLOVENSKÉ KARTIČKY ===================== */
+sk: {
 
  /* 3 BODY — ĽAHKÉ: bežné predmety a každodenné činnosti. Každý ich pozná a dajú sa hneď ukázať.
     Počet kartičiek: 154 */
@@ -256,4 +261,91 @@ const KARTICKY = {
   "problém zarovnania umelej inteligencie", "morálny status umelej inteligencie",
   "transhumanizmus", "posthumanizmus", "kryonika", "upload vedomia", "digitálna nesmrteľnosť"
  ]
+},
+
+/* ===================== ANGLICKÉ KARTIČKY ===================== */
+en: {
+
+ /* 3 POINTS — EASY: everyday objects and actions that anyone can show right away.
+    Počet kartičiek: 50 */
+ 3: [
+  "toothbrush", "umbrella", "snowman", "birthday cake", "alarm clock", "ice cream cone",
+  "swing set", "fire truck", "sunglasses", "skateboard", "backpack", "teddy bear",
+  "washing machine", "shopping cart", "bicycle helmet", "garden hose", "lawn mower",
+  "mailbox", "scarecrow", "treehouse", "brush your teeth", "ride a bike", "bake a cake",
+  "walk the dog", "blow out candles", "jump rope", "build a sandcastle", "fly a kite",
+  "wash the dishes", "play the drums", "take a selfie", "climb a ladder", "plant a tree",
+  "pour a drink", "peel a banana", "carve a pumpkin", "roast marshmallows", "sneeze loudly",
+  "tie your shoes", "make a bed", "vacuum the carpet", "paint a fence", "catch a fish",
+  "sing in the shower", "iron a shirt", "pack a suitcase", "feed the ducks",
+  "wrap a present", "swat a fly", "juggle balls"
+ ],
+
+ /* 4 POINTS — SITUATIONS: places, events and familiar moments.
+    Počet kartičiek: 50 */
+ 4: [
+  "missed bus", "broken elevator", "lost luggage", "traffic jam", "flea market",
+  "surprise party", "job interview", "first day of school", "power outage", "rush hour",
+  "airport security", "camping trip", "haunted house", "fire drill", "lost keys",
+  "dead phone battery", "wedding toast", "garage sale", "bake sale", "carnival ride",
+  "street performer", "fireworks show", "dentist's waiting room", "yoga class",
+  "karaoke night", "pillow fight", "treasure hunt", "lighthouse keeper", "beekeeper",
+  "farmers market", "movie premiere", "stage fright", "pizza delivery", "bad hair day",
+  "slippery floor", "spilled coffee", "car wash", "water park", "snowball fight",
+  "family reunion", "messy bedroom", "cooking disaster", "long queue", "overbooked flight",
+  "sunburn at the beach", "midnight snack", "school talent show", "parking ticket",
+  "rainy day picnic", "flat tire"
+ ],
+
+ /* 5 POINTS — MEDIUM: mysteries, stories, nature and technology; needs imagination.
+    Počet kartičiek: 50 */
+ 5: [
+  "time capsule", "escape room", "invisible ink", "secret agent", "fingerprint",
+  "crystal ball", "flying carpet", "sunken treasure", "pirate ship", "message in a bottle",
+  "magic wand", "sleepwalking", "witness protection", "lie detector", "vending machine",
+  "domino effect", "chain reaction", "space station", "moon landing", "meteor shower",
+  "solar eclipse", "robot vacuum", "self-driving car", "virtual reality", "3D printer",
+  "voice assistant", "wind turbine", "recycling plant", "endangered species", "rainforest",
+  "volcano eruption", "earthquake drill", "avalanche rescue", "deep-sea diver",
+  "coral reef", "ancient ruins", "medieval knight", "royal crown", "secret passage",
+  "cursed mirror", "mad scientist", "identity theft", "stolen painting", "bank vault",
+  "courtroom drama", "midlife crisis", "stage magician", "writer's block",
+  "sibling rivalry", "lost expedition"
+ ],
+
+ /* 6 POINTS — HARD: metaphors, science, society and abstract ideas.
+    Počet kartičiek: 50 */
+ 6: [
+  "Pandora's box", "butterfly effect", "vicious circle", "elephant in the room",
+  "double-edged sword", "Pyrrhic victory", "glass ceiling", "snowball effect",
+  "Bermuda Triangle", "Loch Ness monster", "lost city of Atlantis", "crop circles",
+  "parallel universe", "time travel", "quantum physics", "theory of relativity",
+  "black hole", "big bang", "supernova", "dark matter", "greenhouse effect", "ozone hole",
+  "food chain", "natural selection", "mass extinction", "ice age", "tectonic plates",
+  "northern lights", "tidal wave", "bioluminescence", "camouflage", "symbiosis",
+  "hibernation", "echolocation", "carbon footprint", "artificial intelligence",
+  "cryptocurrency", "cyber attack", "stock market crash", "black market", "tax haven",
+  "hostile takeover", "conflict of interest", "moral dilemma", "identity crisis",
+  "peer pressure", "culture shock", "brain drain", "civil disobedience", "pyramid scheme"
+ ],
+
+ /* 7 POINTS — VERY HARD: philosophy, mathematics, theories; for experienced players.
+    Počet kartičiek: 50 */
+ 7: [
+  "Plato's cave", "Occam's razor", "Pythagorean theorem", "Schrödinger's cat",
+  "Turing test", "prisoner's dilemma", "ship of Theseus", "Zeno's paradox",
+  "Fermi paradox", "cognitive dissonance", "confirmation bias", "Dunning-Kruger effect",
+  "placebo effect", "Stockholm syndrome", "collective unconscious", "existential crisis",
+  "categorical imperative", "trolley problem", "free will", "string theory", "multiverse",
+  "wormhole", "event horizon", "Heisenberg uncertainty principle", "quantum entanglement",
+  "Hawking radiation", "gravitational waves", "antimatter", "dark energy", "entropy",
+  "fractal geometry", "Mandelbrot set", "golden ratio", "Fibonacci sequence",
+  "Möbius strip", "infinite regress", "Gödel's incompleteness theorem",
+  "Monty Hall problem", "Pascal's wager", "Pavlov's dog", "Nash equilibrium",
+  "game theory", "invisible hand", "tragedy of the commons", "creative destruction",
+  "survivorship bias", "mirror neurons", "synesthesia", "neuroplasticity",
+  "technological singularity"
+ ]
+}
+
 };
